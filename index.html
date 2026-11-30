@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Is Fun!">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English Is Fun! – Bahasa Inggeris KSSR Semakan 2017</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -180,9 +188,9 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 .bar b{flex:1;font:800 1.1rem 'Baloo 2',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #setm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}
 #setm[hidden]{display:none}
-#bgm,#fbm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}#bgm[hidden],#fbm[hidden]{display:none}
-#bgm .sb2,#fbm .sb2{position:relative;background:#fff;border:4px solid #1a1033;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #1a1033}
-#bgm .px2,#fbm .px2{position:absolute;right:10px;top:10px;border:3px solid #1a1033;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
+#inm,#bgm,#fbm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}#inm[hidden],#bgm[hidden],#fbm[hidden]{display:none}
+#inm .sb2,#bgm .sb2,#fbm .sb2{position:relative;background:#fff;border:4px solid #1a1033;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #1a1033}
+#inm .px2,#bgm .px2,#fbm .px2{position:absolute;right:10px;top:10px;border:3px solid #1a1033;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
 #fbm .fbl{display:block;font-weight:800;margin:10px 0 4px;font-size:.92rem}#fbm .fr{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700}
 #fbm textarea,#fbm input[type=email],#fbm select{width:100%;font:inherit;padding:8px 10px;border:3px solid #1a1033;border-radius:14px;background:#fffdf2;box-sizing:border-box}
 #fbm .stars{display:flex;gap:4px}#fbm .stars button{font-size:1.9rem;border:0;background:none;cursor:pointer;filter:grayscale(1) opacity(.35);transition:transform .1s;padding:2px}#fbm .stars button.on{filter:none}#fbm .stars button:active{transform:scale(1.25)}
@@ -205,7 +213,7 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <div class="card"><h3 style="margin-bottom:8px">Pilih Tahun</h3><div class="years" id="years"></div><div id="sum"></div></div>
 <h3 class="hh">Pilih bahagian</h3>
 <div class="tiles" id="tiles"></div>
-<div class="opts" style="justify-content:center;margin-top:16px"><button class="btn" id="bgb">🏅 My Badges <span id="bbc"></span></button> <button class="btn" id="fbb">💬 Maklum balas</button> <button class="btn sec" id="setb">⚙️ Voice and sound settings</button></div>
+<div class="opts" style="justify-content:center;margin-top:16px"><button class="btn" id="inb" hidden>📲 Pasang aplikasi</button> <button class="btn" id="bgb">🏅 My Badges <span id="bbc"></span></button> <button class="btn" id="fbb">💬 Maklum balas</button> <button class="btn sec" id="setb">⚙️ Voice and sound settings</button></div>
 </div>
 <div id="sect" hidden>
 <div class="card bar"><button class="btn sec" id="bk2">← Home</button><b id="btl"></b><select id="ysel" class="sel" aria-label="Year"></select></div>
@@ -213,6 +221,7 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 </div>
 </div>
 <div id="setm" hidden><div class="sb2"><button class="px2" id="setx" aria-label="Close">✕</button><h3 style="margin:0 0 8px">⚙️ Voice and sound</h3><div class="opts" style="margin-top:4px"><button class="btn sec" id="spd">🐢 Voice: Slow</button><select id="vsel" class="sel" aria-label="Choose voice"></select><select id="exc" class="sel" aria-label="Excitement"><option value="1">😌 Calm</option><option value="2">😊 Happy</option><option value="3">🤩 Super excited</option></select><button class="btn sec" id="vtest">▶ Test voice</button></div><p class="note" style="margin:6px 0 0">Suara perempuan Inggeris dipilih secara automatik dan nadanya dibuat lebih ceria. Suara semasa: <b id="vn">-</b>. Jika masih mendatar, cuba pilih suara lain pada senarai di atas (suara bertanda "Natural" atau "Online" biasanya paling ekspresif) dan tetapkan "Super excited". Jika hanya ada suara lelaki, pasang suara perempuan Inggeris dalam tetapan peranti.</p><p class="note" style="margin:8px 0 0">Muzik latar: guna butang 🎵 di sudut kiri bawah.</p></div></div>
+<div id="inm" hidden><div class="sb2"><button class="px2" id="inx" aria-label="Close">✕</button><h3 style="margin:0 0 8px">📲 Pasang aplikasi</h3><div id="intxt"></div></div></div>
 <div id="bgm" hidden><div class="sb2"><button class="px2" id="bgx" aria-label="Close">✕</button>
 <h3 class="hh" style="margin-top:0">🏅 My Badges <span id="bct"></span></h3>
 <p class="note" style="margin-top:0">Collect all the badges! Tap a badge to see how to earn it.</p><div class="badges" id="badges"></div>
@@ -940,6 +949,17 @@ $("#bk2").onclick=()=>go("H");$("#bk3").onclick=()=>go("H");
 const FB_TO="norazhanahrabion@gmail.com";let fbR=0;
 function fbStars(){document.querySelectorAll("#fst button").forEach(b=>b.classList.toggle("on",+b.dataset.r<=fbR))}
 document.querySelectorAll("#fst button").forEach(b=>b.onclick=()=>{fbR=+b.dataset.r;fbStars()});
+/* ===== PWA: pasang aplikasi ===== */
+let DIP=null;const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function showInstall(){if(!standalone()&&(location.protocol==="https:"||location.hostname==="localhost"))$("#inb").hidden=false}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DIP=e;showInstall()});
+window.addEventListener("appinstalled",()=>{$("#inb").hidden=true;DIP=null});
+if(isIOS)showInstall();
+$("#inb").onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(e){}DIP=null;$("#inb").hidden=true;return}
+  $("#intxt").innerHTML=isIOS?'<ol class="note"><li>Buka laman ini dalam <b>Safari</b>.</li><li>Tekan butang <b>Kongsi</b> (petak dengan anak panah ke atas).</li><li>Pilih <b>Tambah ke Skrin Utama</b> (Add to Home Screen).</li><li>Tekan <b>Tambah</b>.</li></ol>':'<ol class="note"><li>Buka menu pelayar (⋮ di Chrome).</li><li>Pilih <b>Pasang aplikasi</b> atau <b>Tambah ke skrin utama</b>.</li><li>Tekan <b>Pasang</b>.</li></ol>';$("#inm").hidden=false};
+$("#inx").onclick=()=>{$("#inm").hidden=true};$("#inm").onclick=e=>{if(e.target.id==="inm")$("#inm").hidden=true};
+if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}});
 $("#bgb").onclick=()=>{$("#bgm").hidden=false};$("#bgx").onclick=()=>{$("#bgm").hidden=true};$("#bgm").onclick=e=>{if(e.target.id==="bgm")$("#bgm").hidden=true};
 $("#fbb").onclick=()=>{$("#fbm").hidden=false};$("#fbx").onclick=()=>{$("#fbm").hidden=true};
 $("#fbm").onclick=e=>{if(e.target.id==="fbm")$("#fbm").hidden=true};
