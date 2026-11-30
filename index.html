@@ -167,7 +167,6 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 .bd .bi{font-size:2.2rem;line-height:1.1}.bd b{font:800 .85rem 'Baloo 2',system-ui,sans-serif;line-height:1.1}.bd small{font-size:.68rem;font-weight:800;opacity:.8;line-height:1.1}
 .bd.lock{background:#e8e4f0;box-shadow:2px 2px 0 #1a1033}.bd.lock .bi{filter:grayscale(1) opacity(.45)}.bd.lock b,.bd.lock small{opacity:.55}
 .bd.new{animation:bpop .7s both}@keyframes bpop{0%{transform:scale(.3) rotate(-20deg)}60%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1)}}
-#bstage{margin-top:10px}.bdemo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border:4px solid #1a1033;border-radius:22px;background:var(--bc);box-shadow:6px 6px 0 #1a1033;animation:bpop .7s both;text-align:center;font-weight:800}.bdemo .bi{font-size:4.2rem;line-height:1.1}.bdemo b{font:800 1.4rem 'Baloo 2',system-ui,sans-serif}
 #bpop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(26,16,51,.55);overflow:hidden;opacity:0;transition:opacity .3s;cursor:pointer}#bpop.on{opacity:1}
 #bpop .bl{position:absolute;bottom:-90px;animation:rise linear forwards;pointer-events:none}
 #bpop .bcard{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;padding:22px 26px;width:min(86vw,360px);border:5px solid #1a1033;border-radius:28px;background:var(--bc,#ffe14d);box-shadow:9px 9px 0 #1a1033;text-align:center;font-family:Nunito,system-ui,sans-serif;color:#1a1033;font-weight:800;animation:bpop .8s both}
@@ -206,10 +205,10 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <div class="card"><h3 style="margin-bottom:8px">Pilih Tahun</h3><div class="years" id="years"></div><div id="sum"></div></div>
 <h3 class="hh">Pilih bahagian</h3>
 <div class="tiles" id="tiles"></div>
-<h3 class="hh" style="margin-top:18px">🏅 Lencana saya <span id="bct"></span></h3>
-<div class="card"><p class="note" style="margin-top:0">Kumpul semua lencana! Tekan lencana untuk lihat cara mendapatnya.</p><div class="badges" id="badges"></div></div>
-<h3 class="hh" style="margin-top:18px">🎖️ Lencana khas <span id="ybt"></span></h3>
-<div class="card"><p class="note" style="margin-top:0" id="ynote"></p><div class="badges" id="ybadges"></div><div class="opts" style="justify-content:center;margin-top:14px"><button class="btn" id="bdemo">🎬 Demo lencana</button></div></div>
+<h3 class="hh" style="margin-top:18px">🏅 My Badges <span id="bct"></span></h3>
+<div class="card"><p class="note" style="margin-top:0">Collect all the badges! Tap a badge to see how to earn it.</p><div class="badges" id="badges"></div></div>
+<h3 class="hh" style="margin-top:18px">🎖️ Special Badges <span id="ybt"></span></h3>
+<div class="card"><p class="note" style="margin-top:0" id="ynote"></p><div class="badges" id="ybadges"></div></div>
 <div class="opts" style="justify-content:center;margin-top:16px"><button class="btn" id="fbb">💬 Maklum balas</button> <button class="btn sec" id="setb">⚙️ Voice and sound settings</button></div>
 </div>
 <div id="sect" hidden>
@@ -862,7 +861,7 @@ function bSeen(){try{return JSON.parse(localStorage.getItem("bseen")||"[]")}catc
 let BQ=[],BBUSY=false;
 function chime(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC();[523,659,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;const t=ac.currentTime+i*.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.55)});setTimeout(()=>ac.close(),1500)}catch(e){}}
 function showBadge(){if(BBUSY||!BQ.length)return;BBUSY=true;const b=BQ.shift(),o=document.createElement("div");o.id="bpop";
-  o.innerHTML=`<div class="bcard" style="--bc:${b[4]}"><span class="bnb">${b.demo?"DEMO · ":""}🎉 NEW BADGE! 🎉</span><span class="bi">${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small><small style="opacity:.6;margin-top:6px">Tekan untuk teruskan</small></div>`;
+  o.innerHTML=`<div class="bcard" style="--bc:${b[4]}"><span class="bnb">🎉 NEW BADGE! 🎉</span><span class="bi">${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small><small style="opacity:.6;margin-top:6px">Tekan untuk teruskan</small></div>`;
   const hue=[0,40,90,150,200,280,320];
   for(let k=0;k<26;k++){const e=document.createElement("span");e.className="bl";e.textContent="🎈";e.style.cssText=`left:${Math.random()*100}vw;font-size:${30+Math.random()*34}px;animation-duration:${3.5+Math.random()*3}s;animation-delay:${Math.random()*1.6}s;filter:hue-rotate(${hue[k%7]}deg)`;o.appendChild(e)}
   document.body.appendChild(o);(window.requestAnimationFrame||setTimeout)(()=>o.classList.add("on"));chime();
@@ -875,7 +874,7 @@ function checkBadges(){const seen=bSeen();const nw=ALLB().filter(b=>b[5]()&&!see
 function bHTML(list,newIds,seen){let n=0;const h=list.map(b=>{const ok=seen.includes(b[0])||b[5]();if(ok)n++;
     return `<button class="bd${ok?"":" lock"}${(newIds||[]).includes(b[0])?" new":""}" data-b="${b[0]}" style="--bc:${b[4]}"><span class="bi">${ok?b[1]:"🔒"}</span><b>${b[2]}</b><small>${b[3]}</small></button>`}).join("");return[h,n]}
 function renderBadges(newIds){const seen=bSeen();let n=0;
-  {const yl=YB.filter(b=>b[6]===yr),[h,k]=bHTML(yl,newIds,seen);$("#ybadges").innerHTML=h;$("#ybt").textContent=`Tahun ${yr}: ${k}/4`;$("#ynote").textContent=`Lencana khas untuk Tahun ${yr}. Tukar tahun di atas untuk lihat lencana tahun lain.`}
+  {const yl=YB.filter(b=>b[6]===yr),[h,k]=bHTML(yl,newIds,seen);$("#ybadges").innerHTML=h;$("#ybt").textContent=`Year ${yr}: ${k}/4`;$("#ynote").textContent=`Special badges for Year ${yr}. Change the year above to see other years.`}
   $("#badges").innerHTML=BADGES.map(b=>{const ok=seen.includes(b[0])||b[5]();if(ok)n++;
     return `<button class="bd${ok?"":" lock"}${(newIds||[]).includes(b[0])?" new":""}" data-b="${b[0]}" style="--bc:${b[4]}"><span class="bi">${ok?b[1]:"🔒"}</span><b>${b[2]}</b><small>${b[3]}</small></button>`}).join("");
   $("#bct").textContent=`${n}/${BADGES.length}`;
@@ -936,7 +935,6 @@ $("#spd").onclick=e=>{SPD=SPD===1?.8:1;e.target.textContent=SPD===1?"🐢 Voice:
 $("#ysel").innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}">Year ${n}</option>`).join("");
 $("#ysel").onchange=e=>{yr=+e.target.value;try{localStorage.setItem("yr",yr)}catch(x){}render()};
 $("#bk2").onclick=()=>go("H");$("#bk3").onclick=()=>go("H");
-$("#bdemo").onclick=()=>{if(BBUSY||BQ.length)return;[BADGES[0],BADGES[6],YB[(yr-1)*4+1],YB[(yr-1)*4+3]].forEach(x=>{const c=x.slice();c.demo=1;BQ.push(c)});showBadge()};
 /* ===== Maklum balas (feedback) ===== */
 const FB_TO="norazhanahrabion@gmail.com";let fbR=0;
 function fbStars(){document.querySelectorAll("#fst button").forEach(b=>b.classList.toggle("on",+b.dataset.r<=fbR))}
