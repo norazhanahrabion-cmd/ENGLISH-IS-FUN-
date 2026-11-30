@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English for Primary School">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>English for Primary School – Bahasa Inggeris KSSR Semakan 2017</title>
+<title>English for Primary School</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1d0f4a;--ink:#1a1033;--card:#fff;--p:#7c3aed;--g:#00c48c;--o:#ff6b35;--y:#ffe14d;--r:#ff3d71;--b:#22d3ee;--pk:#ff4fd8;--line:#1a1033}
@@ -204,7 +204,6 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <header>
 <span class="fl" style="left:6%;top:20px">⭐</span><span class="fl" style="right:8%;top:30px;animation-delay:-2s">🚀</span><span class="fl" style="left:14%;bottom:50px;animation-delay:-4s">🎈</span><span class="fl" style="right:16%;bottom:46px;animation-delay:-1s">🎨</span><span class="fl" style="left:48%;top:6px;animation-delay:-3s;font-size:1.4rem">✨</span>
 <h1>English <em>for Primary School</em></h1>
-<p>Bahasa Inggeris Sekolah Rendah · KSSR Semakan 2017 · Tahun 1–6</p>
 <div class="hb"><span>🎧 Listening</span><span>🗣️ Speaking</span><span>📖 Reading</span><span>✍️ Writing</span><span>🎭 Language Arts</span><span>🧩 Grammar</span><span>✉️ Email</span></div>
 </header>
 <div class="wrap">
@@ -326,20 +325,22 @@ function quiz(p,d){
   <button data-l="0" style="background:#d9ccff">🎲 Mixed<small>3 easy + 4 medium + 3 challenging.</small></button></div>`;
   p.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>runQuiz(p,d,+b.dataset.l));
 }
-function runQuiz(p,d,lv){
-  const qs=buildQuiz(d,lv);let i=0,sc=0,st=0,pts=0;const key="qbest"+yr+"_"+lv;
+function runQuiz(p,d,lv,o){
+  const qs=o?o.qs:buildQuiz(d,lv);let i=0,sc=0,st=0,pts=0,done=0;const key=o?o.key:"qbest"+yr+"_"+lv,TT=o?o.title:`🎯 Quiz Year ${yr}`;
   function show(){
-    if(i>=qs.length){const b=best(key,pts);const stars=sc>=9?"🏆🏆🏆":sc>=7?"⭐⭐⭐":sc>=5?"⭐⭐":"⭐";
-      p.innerHTML=`<h2>🎯 Quiz Year ${yr}</h2><div class="q" style="text-align:center"><div style="font-size:3rem">${stars}</div><div class="score">${sc} / ${qs.length} correct · ${pts} points</div><p>Best score for this level: <b>${b}</b> points</p><button class="btn" id="qa">🔄 Play again</button> <button class="btn sec" id="qc">Change level</button></div>`;
-      stat(o=>{o.qn=(o.qn||0)+1;if(sc===qs.length){o.qp=(o.qp||0)+1;if(String(lv)==="3")o.q3=1;o.qpy=o.qpy||{};o.qpy[yr]=1}});if(sc===qs.length)celebrate();else if(sc>=7)confetti($("#qa"));$("#qa").onclick=()=>runQuiz(p,d,lv);$("#qc").onclick=()=>quiz(p,d);return}
+    if(i>=qs.length){const b=best(key,pts),pc=done?sc/done:0,perfect=done>=10&&sc===done;const stars=pc>=.9?"🏆🏆🏆":pc>=.7?"⭐⭐⭐":pc>=.5?"⭐⭐":"⭐";
+      p.innerHTML=`<h2>${TT}</h2><div class="q" style="text-align:center"><div style="font-size:3rem">${stars}</div><div class="score">${sc} / ${done} correct · ${pts} points</div><p>Best score for this ${o?"set":"level"}: <b>${b}</b> points</p><button class="btn" id="qa">🔄 Play again</button> <button class="btn sec" id="qc">${o?"Back to Grammar":"Change level"}</button></div>`;
+      stat(z=>{z.qn=(z.qn||0)+1;if(perfect){z.qp=(z.qp||0)+1;if(String(lv)==="3")z.q3=1;z.qpy=z.qpy||{};z.qpy[yr]=1}});if(perfect)celebrate();else if(pc>=.7&&done>=5)confetti($("#qa"));$("#qa").onclick=()=>o?o.again():runQuiz(p,d,lv);$("#qc").onclick=()=>o?o.back():quiz(p,d);return}
     const q=qs[i];
-    p.innerHTML=`<h2>🎯 Quiz Year ${yr}</h2><div class="chips" style="margin:0 0 8px"><span class="chip">Question ${i+1}/${qs.length}</span><span class="chip g">⭐ ${pts} points</span><span class="chip o">🔥 Streak ${st}</span></div>
-    <div class="q">${q.ctx?`<div class="read" style="margin-bottom:8px">${esc(q.ctx)}</div>`:""}${q.say?`<button class="btn sec" id="qs">🔊 Listen</button> `:""}<p style="margin:8px 0">${LB(q.lv)}${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div><button class="btn" id="nx" hidden style="margin-top:8px">Next ➡️</button></div>`;
+    p.innerHTML=`<h2>${TT}</h2><div class="chips" style="margin:0 0 8px"><span class="chip">Question ${i+1}/${qs.length}</span><span class="chip g">⭐ ${pts} points</span><span class="chip o">🔥 Streak ${st}</span></div>
+    <div class="q">${q.ctx?`<div class="read" style="margin-bottom:8px">${esc(q.ctx)}</div>`:""}${q.say?`<button class="btn sec" id="qs">🔊 Listen</button> `:""}<p style="margin:8px 0">${LB(q.lv)}${q.topic?`<span class="chip" style="margin-right:6px">${esc(q.topic)}</span>`:""}${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div><button class="btn" id="nx" hidden style="margin-top:8px">Next ➡️</button>${o&&qs.length>10?`<div style="margin-top:10px"><button class="btn sec" id="qfin">🏁 Finish now</button></div>`:""}</div>`;
+    if($("#qfin"))$("#qfin").onclick=()=>{i=qs.length;show()};
     if(q.say){$("#qs").onclick=()=>speak(q.say);setTimeout(()=>speak(q.say),300)}
     p.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
-      const ok=+b.dataset.j===q.a;p.querySelectorAll(".opts button").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok")});
+      const ok=+b.dataset.j===q.a;done++;p.querySelectorAll(".opts button").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok")});
       if(ok){sc++;st++;pts+=(8+q.lv*2)+Math.min(st-1,5)*2;confetti(b);p.querySelector(".fb").textContent=st>2?`🔥 ${st} in a row!`:"⭐ Great job!"}
       else{b.classList.add("no");st=0;p.querySelector(".fb").textContent="Good try! Answer: "+q.o[q.a]}
+      if(q.tip){const t=document.createElement("div");t.className="tp";t.style.marginTop="6px";t.textContent="💡 "+q.tip;p.querySelector(".fb").after(t)}
       const n=$("#nx");n.hidden=false;n.textContent=i===qs.length-1?"See score 🏁":"Next ➡️";n.onclick=()=>{i++;show()}});
   }
   show();
@@ -402,13 +403,263 @@ function vocabTab(p,d){
   upd();
   $("#vs").oninput=e=>{const q=e.target.value.trim().toLowerCase();p.querySelectorAll(".vc").forEach(c=>{let n=0;c.querySelectorAll(".vw").forEach(w=>{const show=!q||w.textContent.toLowerCase().includes(q);w.style.display=show?"":"none";if(show)n++});c.style.display=n?"":"none"})};
 }
+/* ===== Year 6 Grammar Challenge: 200 questions (original, based on the Year 6 grammar list in DSKP KSSR Semakan 2017) ===== */
+const GT6={
+pc:["Past continuous + past simple","Past continuous (was/were + V-ing) untuk perbuatan yang sedang berlaku. Past simple untuk perbuatan lain yang mencelah. Contoh: I was reading when the phone rang."],
+ut:["Used to","'Used to' + kata kerja asal untuk tabiat atau keadaan pada masa lalu yang sudah berhenti. Selepas did/didn't, guna 'use to'."],
+pe:["Present perfect + ever","Have/has + past participle untuk pengalaman hidup. 'Ever' dalam soalan, 'never' bermaksud tidak pernah. Contoh: Have you ever eaten durian?"],
+pf:["Present perfect: How long, for, since","'For' + tempoh masa (for two years). 'Since' + titik masa (since 2019). Soalan: How long + have/has + past participle."],
+cp:["Comparisons: as, too, not enough","as + adjektif + as = sama. too + adjektif = terlalu. adjektif + enough = cukup. Contoh: not tall enough = tidak cukup tinggi."],
+pv:["Passive voice","Passive: be (is/are/was/were) + past participle. Fokus pada benda yang dikenakan perbuatan. Contoh: The cake was baked by Mum."],
+ft:["Future: will and going to","'Going to' untuk rancangan atau bukti yang jelas. 'Will' untuk keputusan serta-merta, janji atau ramalan."],
+ps:["Present simple for future events","Present simple boleh digunakan untuk jadual tetap pada masa hadapan, seperti bas, kereta api, filem dan sekolah."],
+fc:["First conditional","If + present simple, ... will + kata kerja asal. Contoh: If it rains, we will stay at home. Jangan guna 'will' selepas 'if'."],
+ms:["Modals: may, might, could","May, might dan could untuk sesuatu yang mungkin berlaku (tidak pasti). Selepas modal, guna kata kerja asal tanpa 'to'."],
+mo:["Modals: should, must, have to","Should = nasihat. Must / have to = wajib. Mustn't = dilarang. Don't have to = tidak perlu."],
+rs:["Reported speech","Dalam reported speech, tense berundur satu langkah (am → was, will → would, can → could, have → had). Kata ganti nama dan masa juga berubah."],
+ip:["Indefinite pronouns and adverbs","some- untuk ayat positif, any- untuk ayat negatif dan soalan, no-/nobody/nowhere untuk 'tiada', every- untuk 'semua'. Jangan guna dua kata nafi."],
+qt:["Question tags","Ayat positif diikuti tag negatif dan sebaliknya. Gunakan kata kerja bantu yang sama. Contoh: She can swim, can't she?"],
+qw:["Question words and phrases","What = apa, Who = siapa, Where = di mana, When = bila, Why = mengapa, Whose = milik siapa, Which = yang mana, How = bagaimana."],
+sq:["Adverbs: sequencing","First, Next, Then, After that dan Finally menunjukkan urutan langkah dalam sesuatu proses."],
+cj:["Conjunctions","and = dan, but = tetapi, or = atau, because = kerana, so = jadi, although = walaupun, if = jika, unless = kecuali jika."],
+te:["Time expressions","at + waktu jam, on + hari dan tarikh, in + bulan, tahun dan bahagian hari, ago = yang lalu."]
+};
+const GQ6=[
+/* Past continuous + past simple (12) */
+["pc",1,"I ___ TV when the phone rang.","was watching","watched","am watching","were watching"],
+["pc",1,"She ___ a book when her friend arrived.","was reading","read","is reading","were reading"],
+["pc",1,"They ___ football when it started to rain.","were playing","was playing","played","are playing"],
+["pc",2,"While Mum ___ dinner, the lights went out.","was cooking","cooked","were cooking","cooks"],
+["pc",2,"He fell off his bike while he ___ to school.","was riding","rode","were riding","rides"],
+["pc",2,"What ___ you doing when I called you?","were","was","did","are"],
+["pc",2,"I ___ my homework when my brother broke the glass.","was doing","did","were doing","do"],
+["pc",2,"We ___ along the beach when we saw a turtle.","were walking","was walking","walked","walk"],
+["pc",3,"Which sentence is correct?","The students were singing when the headmaster came in.","The students sing when the headmaster came in.","The students singing when the headmaster came in.","The students was singing when the headmaster come in."],
+["pc",3,"Ali was sleeping when the alarm rang. Which action interrupted the other?","the alarm rang","Ali was sleeping","Ali woke up","the alarm was sleeping"],
+["pc",3,"I ___ in the garden when I found a coin.","was digging","dug","am digging","was dug"],
+["pc",3,"He ___ when the teacher called his name.","wasn't listening","didn't listening","not was listening","isn't listening"],
+/* Used to (10) */
+["ut",1,"When I was five, I ___ play with toy cars.","used to","use to","am used to","uses to"],
+["ut",1,"My grandfather ___ live in a village.","used to","use to","is used to","uses to"],
+["ut",1,"We ___ go to the river every weekend, but now we don't.","used to","use to","are used to","using to"],
+["ut",2,"She ___ afraid of dogs, but now she loves them.","used to be","use to be","used to being","is used to be"],
+["ut",2,"Did you ___ walk to school when you were younger?","use to","used to","using to","uses to"],
+["ut",2,"He didn't ___ like vegetables, but now he does.","use to","used to","using to","uses to"],
+["ut",2,"People ___ travel by horse long ago.","used to","use to","uses to","are used to"],
+["ut",3,"Which sentence talks about a past habit that has stopped?","I used to collect stamps.","I am collecting stamps.","I will collect stamps.","I collect stamps every day."],
+["ut",3,"Which sentence is correct?","There used to be a big tree here.","There use to be a big tree here.","There used to being a big tree here.","There is used to be a big tree here."],
+["ut",3,"Tom ___ a shy boy, but now he is confident.","used to be","used to is","was use to","use to be"],
+/* Present perfect + ever (12) */
+["pe",1,"Have you ___ eaten durian?","ever","never","yesterday","tomorrow"],
+["pe",1,"I have ___ been to Japan. I want to go one day.","never","ever","yesterday","last"],
+["pe",1,"She has ___ seen a real elephant. It will be her first time.","never","ever","yesterday","tomorrow"],
+["pe",2,"___ you ever ridden a horse?","Have","Has","Did","Are"],
+["pe",2,"Has he ever ___ to Langkawi?","been","go","went","going"],
+["pe",2,"I have never ___ a famous singer.","met","meet","meeted","meeting"],
+["pe",2,"What is the past participle of 'write'?","written","wrote","writed","writing"],
+["pe",2,"Have they ever ___ sushi?","eaten","ate","eating","eat"],
+["pe",3,"Which sentence is correct?","Have you ever seen a rainbow at night?","Did you ever seen a rainbow at night?","Have you ever saw a rainbow at night?","Are you ever seen a rainbow at night?"],
+["pe",3,"Which sentence is about life experience?","I have climbed Gunung Kinabalu.","I climbed Gunung Kinabalu last year.","I am climbing Gunung Kinabalu.","I will climb Gunung Kinabalu."],
+["pe",3,"'Have you ever been to a zoo?' 'Yes, I ___.'","have","did","am","do"],
+["pe",3,"'Has Sara ever flown in a plane?' 'No, she ___.'","hasn't","didn't","haven't","isn't"],
+/* Present perfect: How long, for, since (12) */
+["pf",1,"I have lived here ___ 2019.","since","for","ago","during"],
+["pf",1,"She has studied English ___ three years.","for","since","ago","from"],
+["pf",1,"How long ___ you lived here?","have","did","are","do"],
+["pf",2,"We have known each other ___ we were in Year 1.","since","for","during","at"],
+["pf",2,"He has been ill ___ Monday.","since","for","in","ago"],
+["pf",2,"They have waited ___ two hours.","for","since","from","ago"],
+["pf",2,"How long has Ali ___ the guitar?","played","play","playing","plays"],
+["pf",2,"It has rained ___ morning.","since","for","ago","at"],
+["pf",3,"Which sentence uses 'for' correctly?","I have had this bike for six months.","I have had this bike for June.","I have had this bike for 2022.","I have had this bike for I was ten."],
+["pf",3,"Which sentence uses 'since' correctly?","She has been here since 8 o'clock.","She has been here since two hours.","She has been here since a week.","She has been here since three days."],
+["pf",3,"How long ___ your father worked at the bank?","has","have","did","is"],
+["pf",3,"Which sentence is correct?","We have lived in Langkawi for ten years.","We lived in Langkawi for ten years now.","We live in Langkawi since ten years.","We are living in Langkawi for ten years."],
+/* Comparisons: as, too, not enough (12) */
+["cp",1,"My bag is as heavy ___ yours.","as","than","that","like"],
+["cp",1,"The tea is ___ hot to drink.","too","enough","as","than"],
+["cp",1,"He is as tall ___ his brother.","as","than","so","too"],
+["cp",2,"She is not old ___ to ride the roller coaster.","enough","very","as","so"],
+["cp",2,"The box is ___ heavy for me to carry.","too","enough","as","not"],
+["cp",2,"This room is not ___ big as that one.","as","too","enough","than"],
+["cp",2,"I am not tall ___ to reach the shelf.","enough","very","as","so"],
+["cp",2,"The soup is ___ salty. I cannot eat it.","too","enough","as","not"],
+["cp",3,"Which sentence has the same meaning as 'The water is too cold to swim in'?","The water is so cold that we cannot swim in it.","The water is warm enough to swim in.","The water is not as cold as the pool.","The water is cold and we swim in it."],
+["cp",3,"Which sentence is correct?","Rina is not as fast as Siti.","Rina is not as faster as Siti.","Rina is not as fast than Siti.","Rina is not too fast as Siti."],
+["cp",3,"He is not strong enough to lift the table. This means he ___.","cannot lift the table","can lift the table easily","is too strong","lifts the table"],
+["cp",3,"Which sentence is correct?","The cake is sweet enough.","The cake is enough sweet.","The cake is too enough sweet.","The cake is as enough sweet."],
+/* Passive voice (12) */
+["pv",1,"The cake ___ by Mum.","was baked","baked","is bake","was baking"],
+["pv",1,"English ___ in many countries.","is spoken","speaks","is speak","are spoken"],
+["pv",1,"The window ___ by the boy yesterday.","was broken","broke","is broken","were broken"],
+["pv",2,"The letters ___ every day.","are delivered","is delivered","delivers","were deliver"],
+["pv",2,"The flowers ___ by the gardener every morning.","are watered","is watered","water","was watered"],
+["pv",2,"The thief ___ by the police last night.","was caught","caught","is caught","were caught"],
+["pv",2,"Change to passive: Farmers grow rice.","Rice is grown by farmers.","Rice grows by farmers.","Rice was grow by farmers.","Rice is growing by farmers."],
+["pv",2,"The pictures ___ by the students.","were drawn","was drawn","drew","are drawing"],
+["pv",3,"Change to passive: Someone stole my wallet.","My wallet was stolen.","My wallet stole.","My wallet is stolen.","My wallet was stealing."],
+["pv",3,"Which sentence is passive?","The song was sung by the choir.","The choir sang the song.","The choir is singing the song.","The choir will sing the song."],
+["pv",3,"This school ___ in 1985.","was built","were built","built","is building"],
+["pv",3,"Change to passive: The teacher marks the exercise books every week.","The exercise books are marked by the teacher every week.","The exercise books is marked by the teacher every week.","The exercise books were marked by the teacher every week.","The exercise books are marking by the teacher every week."],
+/* Future: will and going to (12) */
+["ft",1,"Look at those black clouds! It ___ rain.","is going to","was going to","used to","has gone to"],
+["ft",1,"I think Malaysia ___ win the match.","will","was","has","are"],
+["ft",1,"I'm cold. I ___ close the window.","will","am","closed","closing"],
+["ft",2,"We have bought the tickets. We ___ visit Grandma next week.","are going to","went to","were","visited"],
+["ft",2,"She ___ be ten years old tomorrow.","will","was","did","has"],
+["ft",2,"What are you going ___ do this weekend?","to","for","will","at"],
+["ft",2,"Don't worry. He ___ help you.","will","was","is","is helped"],
+["ft",2,"They ___ not come to the party. They are sick.","will","are","were","is"],
+["ft",3,"Which sentence shows a decision made at the moment of speaking?","The phone is ringing. I'll get it.","I'm going to visit my cousin on Sunday.","We are going to move house next month.","She is going to study abroad next year."],
+["ft",3,"We ___ going to swim today because it is raining.","aren't","won't","don't","isn't"],
+["ft",3,"Which sentence is correct?","Will you help me carry this bag?","Do you will help me carry this bag?","Will you to help me carry this bag?","Are you will help me carry this bag?"],
+["ft",3,"Which sentence is correct?","It is going to be sunny tomorrow.","It going to be sunny tomorrow.","It is going to sunny tomorrow.","It will going to be sunny tomorrow."],
+/* Present simple for future events (10) */
+["ps",1,"The train ___ at 9 o'clock tomorrow.","leaves","leaving","left","leave"],
+["ps",1,"School ___ at 7.30 a.m. tomorrow.","starts","start","starting","started"],
+["ps",1,"The shop ___ at 10 p.m. tonight.","closes","close","closing","closed"],
+["ps",2,"The bus ___ at 6.15 tomorrow morning.","arrives","arrive","arrived","arriving"],
+["ps",2,"Our flight ___ at noon on Saturday.","departs","depart","departed","departing"],
+["ps",2,"The concert ___ at 8 p.m. this Friday.","begins","begin","began","beginning"],
+["ps",3,"Which sentence is a timetable event in the future?","The film starts at 8 tonight.","The film started at 8 last night.","I watch films every day.","The film is boring."],
+["ps",3,"The exam ___ next Tuesday.","is","are","was","being"],
+["ps",3,"What time ___ the museum open tomorrow?","does","do","did","are"],
+["ps",3,"Which sentence is correct?","The class finishes at 1 p.m. tomorrow.","The class finish at 1 p.m. tomorrow.","The class finishing at 1 p.m. tomorrow.","The class finished at 1 p.m. tomorrow."],
+/* First conditional (12) */
+["fc",1,"If it rains, we ___ stay at home.","will","stayed","staying","did"],
+["fc",1,"If you study hard, you ___ pass the test.","will","passed","passing","did"],
+["fc",1,"If I see him, I ___ tell him.","will","telling","told","am"],
+["fc",2,"If she ___ early, she will catch the bus.","wakes up","will wake up","woke up","would wake up"],
+["fc",2,"If we ___ now, we will be late.","don't hurry","won't hurry","didn't hurry","wouldn't hurry"],
+["fc",2,"We will have a picnic if the weather ___ nice.","is","will be","was","would be"],
+["fc",2,"If he ___ the ball, we will win.","catches","will catch","caught","would catch"],
+["fc",2,"What will you do if you ___ the prize?","win","will win","won","would win"],
+["fc",3,"Which is a correct first conditional sentence?","If you press this button, the light will come on.","If you will press this button, the light comes on.","If you pressed this button, the light will come on.","If you press this button, the light would come on."],
+["fc",3,"Which sentence is correct?","If Dad is free, he will take us to the zoo.","If Dad will be free, he takes us to the zoo.","If Dad was free, he will take us to the zoo.","If Dad is free, he would take us to the zoo."],
+["fc",3,"Mum will be happy if I ___ my room.","clean","will clean","cleaned","would clean"],
+["fc",3,"If I don't finish my homework, I ___ play outside.","won't","wouldn't","didn't","wasn't"],
+/* Modals: may, might, could (10) */
+["ms",1,"It ___ rain later. Take an umbrella.","might","is","are","has"],
+["ms",1,"She ___ be at the library. I am not sure.","may","does","is","has"],
+["ms",1,"He ___ come to the party. He isn't sure yet.","might","mights","mighted","musts"],
+["ms",2,"The lights are off. They ___ be asleep.","could","coulds","do","are"],
+["ms",2,"Which word means 'maybe'?","might","must","should","will"],
+["ms",2,"I ___ go to the beach tomorrow, but I'm not sure.","might","will","did","have"],
+["ms",2,"It may ___ sunny tomorrow.","be","is","are","being"],
+["ms",3,"Which sentence shows the speaker is NOT sure?","She might be late.","She is late.","She will be late.","She was late."],
+["ms",3,"Which sentence is correct?","He could be in the garden.","He could is in the garden.","He could to be in the garden.","He coulds be in the garden."],
+["ms",3,"Which sentence is correct?","We might see a whale on the trip.","We might to see a whale on the trip.","We might sees a whale on the trip.","We might seeing a whale on the trip."],
+/* Modals: should, must, have to (12) */
+["mo",1,"You ___ brush your teeth twice a day.","should","shoulds","shouldn't","must to"],
+["mo",1,"We ___ obey the school rules.","must","mustn't","maybe","doesn't have to"],
+["mo",1,"You ___ run in the library. It is not allowed.","mustn't","must","have to","should"],
+["mo",2,"You look tired. You ___ get some rest.","should","mustn't","shouldn't","can't"],
+["mo",2,"Students ___ wear a uniform at our school.","have to","has to","having to","must to"],
+["mo",2,"She ___ wake up early on school days.","has to","have to","having to","must to"],
+["mo",2,"You ___ cross the road when the light is red.","mustn't","must","should","have to"],
+["mo",2,"We ___ wear a helmet when we ride a motorbike.","must","mustn't","may not","don't have to"],
+["mo",3,"Which sentence gives advice?","You should drink more water.","You must show your ticket.","You mustn't talk loudly.","You have to wear a mask here."],
+["mo",3,"Which sentence shows something is NOT allowed?","You mustn't feed the animals.","You don't have to feed the animals.","You should feed the animals.","You may feed the animals."],
+["mo",3,"It is Sunday. I ___ go to school.","don't have to","must","mustn't","should"],
+["mo",3,"Which sentence is correct?","He doesn't have to wear a tie.","He doesn't has to wear a tie.","He don't have to wear a tie.","He doesn't have wear a tie."],
+/* Reported speech (16) */
+["rs",1,"'I am happy,' said Mei. → Mei said that she ___ happy.","was","were","am","be"],
+["rs",1,"Ali said, 'I like pizza.' → Ali said that he ___ pizza.","liked","like","is like","was like"],
+["rs",1,"Mum said, 'I am cooking.' → Mum said that she ___ cooking.","was","am","were","be"],
+["rs",2,"'We are tired,' said the boys. → The boys said that they ___ tired.","were","was","be","been"],
+["rs",2,"'I will help you,' said Dad. → Dad said that he ___ help me.","would","are","did","been"],
+["rs",2,"'I can swim,' said Sara. → Sara said that she ___ swim.","could","cans","coulds","be"],
+["rs",2,"'I have finished,' said Tom. → Tom said that he ___ finished.","had","have","having","be"],
+["rs",2,"'I live in Kedah,' said Ravi. → Ravi said that he ___ in Kedah.","lived","live","living","be living"],
+["rs",2,"'I like my school,' said Mei. → Mei said that ___ liked ___ school.","she / her","I / my","she / my","he / her"],
+["rs",2,"Which is the correct reported speech? She said, 'I am hungry.'","She said that she was hungry.","She said that she were hungry.","She said that I was hungry.","She said that she be hungry."],
+["rs",3,"'Where do you live?' he asked me. → He asked me where I ___.","lived","do live","did I live","am live"],
+["rs",3,"'I am going to visit my aunt,' said Hana. → Hana said that she ___ going to visit her aunt.","was","am","were","be"],
+["rs",3,"'Don't touch it,' said Mum. → Mum told me ___ touch it.","not to","don't","no","to don't"],
+["rs",3,"'Close the door,' said the teacher. → The teacher told me ___ the door.","to close","close","closed","closing"],
+["rs",3,"'We went to the zoo,' said the children. → The children said that they ___ to the zoo.","had gone","go","going","are going"],
+["rs",3,"'I will come tomorrow,' said Ben. → Ben said he would come ___.","the next day","yesterday","today","last day"],
+/* Indefinite pronouns and adverbs (10) */
+["ip",1,"There is ___ at the door. Please open it.","someone","anywhere","nowhere","everything"],
+["ip",1,"I can't find my pen ___.","anywhere","someone","everything","nobody"],
+["ip",1,"___ is in the room. It is empty.","Nobody","Everybody","Somebody","Anybody"],
+["ip",2,"There isn't ___ in the box.","anything","something","nothing","everything"],
+["ip",2,"Everyone ___ happy at the party.","was","were","are","be"],
+["ip",2,"I have ___ to tell you. It is a secret.","something","anything","nothing","nowhere"],
+["ip",2,"She looked ___ for her keys but couldn't find them.","everywhere","everyone","everything","somebody"],
+["ip",3,"Which sentence is correct?","I didn't see anyone at the park.","I didn't see no one at the park.","I didn't see nobody at the park.","I didn't see someone nowhere."],
+["ip",3,"'Where did you go?' 'I went ___. I stayed at home.'","nowhere","anywhere","somewhere","everywhere"],
+["ip",3,"Which word means 'every person'?","everyone","someone","no one","anyone"],
+/* Question tags (14) */
+["qt",1,"You are a student, ___?","aren't you","are you","don't you","isn't you"],
+["qt",1,"She can swim, ___?","can't she","can she","doesn't she","isn't she"],
+["qt",1,"They like ice cream, ___?","don't they","do they","aren't they","didn't they"],
+["qt",2,"He isn't late, ___?","is he","isn't he","does he","was he"],
+["qt",2,"We went to the zoo, ___?","didn't we","don't we","weren't we","did we"],
+["qt",2,"It is hot today, ___?","isn't it","is it","doesn't it","wasn't it"],
+["qt",2,"You haven't eaten, ___?","have you","haven't you","did you","do you"],
+["qt",2,"Ali plays football, ___?","doesn't he","don't he","isn't he","didn't he"],
+["qt",2,"They will come tomorrow, ___?","won't they","will they","don't they","aren't they"],
+["qt",3,"I am right, ___?","aren't I","amn't I","am not I","isn't I"],
+["qt",3,"Let's go, ___?","shall we","will we","don't we","can't we"],
+["qt",3,"Nobody called, ___?","did they","didn't they","do they","were they"],
+["qt",3,"There are many books, ___?","aren't there","are there","don't there","isn't there"],
+["qt",3,"Open the door, ___?","will you","do you","are you","have you"],
+/* Question words and phrases (9) */
+["qw",1,"___ is your birthday? It's on 5 May.","When","Where","Who","Why"],
+["qw",1,"___ is your teacher? Mr Lim.","Who","Where","When","Why"],
+["qw",1,"___ do you live? In Langkawi.","Where","Who","What","How"],
+["qw",2,"___ do you go to school? By bus.","How","Where","Why","Who"],
+["qw",2,"___ are you sad? Because I lost my pen.","Why","When","What","Whose"],
+["qw",2,"___ bag is this? It's Hana's.","Whose","Who","Which","Where"],
+["qw",3,"___ long have you studied here? For two years.","How","What","Which","When"],
+["qw",3,"___ many pupils are there in your class?","How","What","Which","Who"],
+["qw",3,"'___ do you brush your teeth?' 'Twice a day.'","How often","How far","How old","How much"],
+/* Adverbs: sequencing (8) */
+["sq",1,"___, wash your hands. Then, dry them.","First","Finally","Last","Because"],
+["sq",1,"First, mix the flour. ___, add the eggs.","Next","First","Because","But"],
+["sq",1,"___, put the cake in the oven. It is the last step.","Finally","First","Next","Before"],
+["sq",2,"I woke up. ___ I brushed my teeth.","After that","Because","Although","Or"],
+["sq",2,"Which word shows the FIRST step?","First","Then","Next","Finally"],
+["sq",2,"Which word shows the LAST step?","Finally","First","Next","Then"],
+["sq",3,"We packed our bags. ___, we left for the airport.","Afterwards","Although","Because","Unless"],
+["sq",3,"First, plant the seed. ___, water it every day. Finally, wait for it to grow.","Next","Because","However","Or"],
+/* Conjunctions (10) */
+["cj",1,"I like tea ___ coffee.","and","because","if","unless"],
+["cj",1,"I was late ___ I missed the bus.","because","but","or","so"],
+["cj",1,"Do you want milk ___ juice?","or","and","but","because"],
+["cj",2,"He was tired, ___ he went to bed early.","so","because","but","although"],
+["cj",2,"I wanted to go, ___ it was raining.","but","so","because","or"],
+["cj",2,"___ it rains, we will stay at home.","If","Although","Because","But"],
+["cj",2,"She studied hard ___ she wanted to pass.","because","but","so","or"],
+["cj",3,"___ he was ill, he came to school.","Although","Because","So","If"],
+["cj",3,"Hurry up ___ you will miss the bus.","or","and","but","because"],
+["cj",3,"I will go to the park ___ it rains.","unless","because","so","and"],
+/* Time expressions (7) */
+["te",1,"I wake up ___ 6 o'clock.","at","on","in","for"],
+["te",1,"My birthday is ___ June.","in","on","at","since"],
+["te",1,"We have English ___ Monday.","on","in","at","by"],
+["te",2,"She was born ___ 2014.","in","on","at","for"],
+["te",2,"I will see you ___ Saturday.","on","in","at","by"],
+["te",2,"I met her three days ___.","ago","before","since","for"],
+["te",3,"Which phrase is correct?","in the afternoon","on the afternoon","at the afternoon","for the afternoon"]
+].map(r=>({t:r[0],lv:r[1],q:r[2],c:r[3],w:[r[4],r[5],r[6]]}));
+function gcPick(n){
+  const by={};GQ6.forEach(x=>(by[x.t]=by[x.t]||[]).push(x));
+  const lists=shuf(Object.keys(by)).map(k=>shuf(by[k])),out=[];
+  while(out.length<n&&lists.some(l=>l.length)){for(const l of lists){if(l.length&&out.length<n)out.push(l.shift())}}
+  return shuf(out).sort((a,b)=>a.lv-b.lv).map(x=>{const o=shuf([x.c,...x.w]);return{q:x.q,o,a:o.indexOf(x.c),lv:x.lv,topic:GT6[x.t][0],tip:GT6[x.t][1]}});
+}
+
 function grammarTab(p,d){
   const g=d.g;
   const items=g.items.map((x,i)=>({...x,lv:i<2?1:2})).concat(g.hard.map(x=>({...x,lv:3})));
   p.innerHTML=`<h2>Grammar 🧩</h2>${stdBox("G")}${yr<3?`<p class="note">Dalam DSKP Tahun 1–2, tatabahasa diajar secara terancang dalam empat modul. Bahagian ini ialah ruang tambahan untuk membantu murid.</p>`:""}<p><b>Fokus:</b> ${esc(g.focus)}</p>`+
   g.lessons.map(l=>`<div class="les"><h3>📘 ${esc(l.t)}</h3><p style="margin:4px 0">${esc(l.bm)}</p><div class="ex">${l.ex.map(e=>`<b>${esc(e[0])}</b><span>${esc(e[1])}</span>`).join("")}</div><div class="tp">💡 ${esc(l.tip)}</div></div>`).join("")+
+  (yr===6?`<div class="les" id="gcb" style="--tc:#7c3aed"><h3>🧠 Grammar Challenge · 200 questions</h3><p style="margin:4px 0">Banyak soalan tatabahasa Tahun 6 mengikut senarai DSKP: past continuous, used to, present perfect, passive voice, reported speech, question tags dan banyak lagi. Pilih bilangan soalan: <b>10 hingga 200</b>, gandaan 10. Soalan bermula mudah kemudian lebih sukar, dan anda boleh tekan <b>Finish now</b> bila-bila masa.</p><label for="gcn" style="font-weight:800">Bilangan soalan</label> <select id="gcn" style="font:inherit;padding:8px 12px;border:3px solid #1a1033;border-radius:14px;background:#fffdf2">${Array.from({length:20},(_,k)=>`<option value="${(k+1)*10}"${(k+1)===2?" selected":""}>${(k+1)*10} questions</option>`).join("")}</select> <button class="btn" id="gcs">▶️ Start</button></div>`:"")+
   `<h3 style="margin-top:14px">Practice (3 levels)</h3>${mcq(items,"g")}`;
   wire(p.querySelector(".mcq"),items);
+  if(yr===6){const go6=n=>runQuiz(p,d,"gc",{qs:gcPick(n),key:"gcbest6_"+n,title:`🧠 Grammar Challenge · ${n} questions`,again:()=>go6(n),back:()=>grammarTab(p,d)});$("#gcs").onclick=()=>go6(+$("#gcn").value)}
 }
 function hangman(a,d){
   const ws=shuf(pool(d)).slice(0,5);let r=0,sc=0;
