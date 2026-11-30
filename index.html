@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="English Is Fun!">
+<meta name="apple-mobile-web-app-title" content="English for Primary School">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>English Is Fun! – Bahasa Inggeris KSSR Semakan 2017</title>
+<title>English for Primary School – Bahasa Inggeris KSSR Semakan 2017</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1d0f4a;--ink:#1a1033;--card:#fff;--p:#7c3aed;--g:#00c48c;--o:#ff6b35;--y:#ffe14d;--r:#ff3d71;--b:#22d3ee;--pk:#ff4fd8;--line:#1a1033}
@@ -22,7 +22,7 @@ h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;margin:0}
 header{position:relative;overflow:hidden;padding:30px 16px 70px;text-align:center;color:#fff;background:linear-gradient(120deg,#ff4fd8,#7c3aed 45%,#22d3ee);border-bottom:5px solid var(--line)}
 header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--bg);clip-path:polygon(0 100%,0 60%,5% 40%,10% 60%,15% 40%,20% 60%,25% 40%,30% 60%,35% 40%,40% 60%,45% 40%,50% 60%,55% 40%,60% 60%,65% 40%,70% 60%,75% 40%,80% 60%,85% 40%,90% 60%,95% 40%,100% 60%,100% 100%)}
 header h1{font-size:2.8rem;letter-spacing:1px;text-shadow:4px 4px 0 var(--line);transform:rotate(-2deg);display:inline-block;position:relative;z-index:2}
-header h1 em{font-style:normal;background:var(--y);color:var(--ink);padding:0 12px;border-radius:12px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);display:inline-block;transform:rotate(3deg);margin-left:4px}
+header h1 em{text-shadow:none;font-style:normal;background:var(--y);color:var(--ink);padding:0 12px;border-radius:12px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);display:inline-block;transform:rotate(3deg);margin-left:4px}
 header p{margin:10px 0 0;font-weight:800;position:relative;z-index:2;text-shadow:2px 2px 0 var(--line)}
 .fl{position:absolute;font-size:2rem;animation:fl 6s ease-in-out infinite;z-index:1;opacity:.95}
 @keyframes fl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(10deg)}}
@@ -74,7 +74,7 @@ label.ck{display:block;margin:4px 0;font-size:.95rem}
 footer{text-align:center;font-size:.8rem;color:#e9e0ff;padding:0 14px 30px}
 .cf{position:fixed;top:-20px;font-size:1.6rem;pointer-events:none;z-index:99;animation:cf 1.6s ease-in forwards}
 @keyframes cf{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
-@media(max-width:480px){header h1{font-size:2.1rem}.years button{font-size:1.2rem}}
+@media(max-width:480px){header h1{font-size:1.9rem;line-height:1.35}header h1 em{margin-top:6px}.years button{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin:6px 0 14px}
 .vw{display:flex;align-items:center;gap:6px;border:3px solid var(--line);border-radius:14px;padding:5px 6px;background:#fffdf0;box-shadow:3px 3px 0 var(--line)}
@@ -203,7 +203,7 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <body>
 <header>
 <span class="fl" style="left:6%;top:20px">⭐</span><span class="fl" style="right:8%;top:30px;animation-delay:-2s">🚀</span><span class="fl" style="left:14%;bottom:50px;animation-delay:-4s">🎈</span><span class="fl" style="right:16%;bottom:46px;animation-delay:-1s">🎨</span><span class="fl" style="left:48%;top:6px;animation-delay:-3s;font-size:1.4rem">✨</span>
-<h1>English <em>Is Fun!</em></h1>
+<h1>English <em>for Primary School</em></h1>
 <p>Bahasa Inggeris Sekolah Rendah · KSSR Semakan 2017 · Tahun 1–6</p>
 <div class="hb"><span>🎧 Listening</span><span>🗣️ Speaking</span><span>📖 Reading</span><span>✍️ Writing</span><span>🎭 Language Arts</span><span>🧩 Grammar</span><span>✉️ Email</span></div>
 </header>
@@ -968,7 +968,7 @@ $("#fbf").onsubmit=async ev=>{ev.preventDefault();const m=$("#fmsg"),d=fbData();
   if(!d.suka&&!d.cadangan&&!fbR){m.textContent="Sila tulis sesuatu atau beri bintang dahulu. 🙂";return}
   if($("#fhp").value)return;
   $("#fsend").disabled=true;m.textContent="Menghantar... ⏳";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+FB_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:"Maklum balas: English Is Fun!",_template:"table"},d))});
+  try{const r=await fetch("https://formsubmit.co/ajax/"+FB_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:"Maklum balas: English for Primary School",_template:"table"},d))});
     const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false"||j.success===false)throw new Error((j.message||("HTTP "+r.status)));
     m.textContent="Terima kasih! Maklum balas anda sudah dihantar. 🎉";try{confetti($("#fsend"));speak("Thank you for your feedback!")}catch(e){}
     $("#fbf").reset();fbR=0;fbStars();stat(o=>{o.fb=(o.fb||0)+1})}
