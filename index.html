@@ -180,9 +180,9 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 .bar b{flex:1;font:800 1.1rem 'Baloo 2',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #setm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}
 #setm[hidden]{display:none}
-#fbm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}#fbm[hidden]{display:none}
-#fbm .sb2{position:relative;background:#fff;border:4px solid #1a1033;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #1a1033}
-#fbm .px2{position:absolute;right:10px;top:10px;border:3px solid #1a1033;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
+#bgm,#fbm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}#bgm[hidden],#fbm[hidden]{display:none}
+#bgm .sb2,#fbm .sb2{position:relative;background:#fff;border:4px solid #1a1033;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #1a1033}
+#bgm .px2,#fbm .px2{position:absolute;right:10px;top:10px;border:3px solid #1a1033;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
 #fbm .fbl{display:block;font-weight:800;margin:10px 0 4px;font-size:.92rem}#fbm .fr{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700}
 #fbm textarea,#fbm input[type=email],#fbm select{width:100%;font:inherit;padding:8px 10px;border:3px solid #1a1033;border-radius:14px;background:#fffdf2;box-sizing:border-box}
 #fbm .stars{display:flex;gap:4px}#fbm .stars button{font-size:1.9rem;border:0;background:none;cursor:pointer;filter:grayscale(1) opacity(.35);transition:transform .1s;padding:2px}#fbm .stars button.on{filter:none}#fbm .stars button:active{transform:scale(1.25)}
@@ -205,11 +205,7 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <div class="card"><h3 style="margin-bottom:8px">Pilih Tahun</h3><div class="years" id="years"></div><div id="sum"></div></div>
 <h3 class="hh">Pilih bahagian</h3>
 <div class="tiles" id="tiles"></div>
-<h3 class="hh" style="margin-top:18px">🏅 My Badges <span id="bct"></span></h3>
-<div class="card"><p class="note" style="margin-top:0">Collect all the badges! Tap a badge to see how to earn it.</p><div class="badges" id="badges"></div></div>
-<h3 class="hh" style="margin-top:18px">🎖️ Special Badges <span id="ybt"></span></h3>
-<div class="card"><p class="note" style="margin-top:0" id="ynote"></p><div class="badges" id="ybadges"></div></div>
-<div class="opts" style="justify-content:center;margin-top:16px"><button class="btn" id="fbb">💬 Maklum balas</button> <button class="btn sec" id="setb">⚙️ Voice and sound settings</button></div>
+<div class="opts" style="justify-content:center;margin-top:16px"><button class="btn" id="bgb">🏅 My Badges <span id="bbc"></span></button> <button class="btn" id="fbb">💬 Maklum balas</button> <button class="btn sec" id="setb">⚙️ Voice and sound settings</button></div>
 </div>
 <div id="sect" hidden>
 <div class="card bar"><button class="btn sec" id="bk2">← Home</button><b id="btl"></b><select id="ysel" class="sel" aria-label="Year"></select></div>
@@ -217,6 +213,11 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 </div>
 </div>
 <div id="setm" hidden><div class="sb2"><button class="px2" id="setx" aria-label="Close">✕</button><h3 style="margin:0 0 8px">⚙️ Voice and sound</h3><div class="opts" style="margin-top:4px"><button class="btn sec" id="spd">🐢 Voice: Slow</button><select id="vsel" class="sel" aria-label="Choose voice"></select><select id="exc" class="sel" aria-label="Excitement"><option value="1">😌 Calm</option><option value="2">😊 Happy</option><option value="3">🤩 Super excited</option></select><button class="btn sec" id="vtest">▶ Test voice</button></div><p class="note" style="margin:6px 0 0">Suara perempuan Inggeris dipilih secara automatik dan nadanya dibuat lebih ceria. Suara semasa: <b id="vn">-</b>. Jika masih mendatar, cuba pilih suara lain pada senarai di atas (suara bertanda "Natural" atau "Online" biasanya paling ekspresif) dan tetapkan "Super excited". Jika hanya ada suara lelaki, pasang suara perempuan Inggeris dalam tetapan peranti.</p><p class="note" style="margin:8px 0 0">Muzik latar: guna butang 🎵 di sudut kiri bawah.</p></div></div>
+<div id="bgm" hidden><div class="sb2"><button class="px2" id="bgx" aria-label="Close">✕</button>
+<h3 class="hh" style="margin-top:0">🏅 My Badges <span id="bct"></span></h3>
+<p class="note" style="margin-top:0">Collect all the badges! Tap a badge to see how to earn it.</p><div class="badges" id="badges"></div>
+<h3 class="hh" style="margin-top:18px">🎖️ Special Badges <span id="ybt"></span></h3>
+<p class="note" style="margin-top:0" id="ynote"></p><div class="badges" id="ybadges"></div></div></div>
 <div id="fbm" hidden><div class="sb2"><button class="px2" id="fbx" aria-label="Tutup">✕</button>
 <h3 style="margin:0 0 4px">💬 Maklum balas</h3><p class="note" style="margin:0 0 10px">Terima kasih kerana membantu kami menambah baik laman ini! Jangan tulis nama penuh atau maklumat peribadi murid.</p>
 <form id="fbf" autocomplete="off">
@@ -228,7 +229,7 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <label class="fbl" for="fmail">Emel anda (pilihan, jika mahu dihubungi)</label><input type="email" id="fmail" name="emel_balas" maxlength="120">
 <input type="text" name="_honey" id="fhp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <div class="fb" id="fmsg" role="status" style="min-height:1.4em;margin-top:8px"></div>
-<div class="opts" style="margin-top:6px"><button class="btn" type="submit" id="fsend">📨 Hantar</button><a class="btn sec" id="fmt" href="#" hidden>✉️ Hantar melalui aplikasi emel</a></div></form></div></div>
+<div class="opts" style="margin-top:6px"><button class="btn" type="submit" id="fsend">📨 Hantar</button></div></form></div></div>
 <footer>Laman ini disusun berdasarkan struktur DSKP KSSR Bahasa Inggeris (Semakan 2017): Mendengar, Bertutur, Membaca, Menulis, Seni Bahasa dan Tatabahasa (Tahun 3–6). Aktiviti dan senarai kosa kata (disusun mengikut tema) ialah bahan latihan asal dan bukan salinan senarai perkataan rasmi KPM. Guru dirujuk kepada DSKP rasmi untuk standard penuh.</footer>
 
 <div id="mus" title="Background music"><button id="mb" aria-label="Music on/off">🎵</button><input type="range" id="mv2" min="0" max="1" step="0.05" value="0.4" aria-label="Music volume"></div>
@@ -877,7 +878,7 @@ function renderBadges(newIds){const seen=bSeen();let n=0;
   {const yl=YB.filter(b=>b[6]===yr),[h,k]=bHTML(yl,newIds,seen);$("#ybadges").innerHTML=h;$("#ybt").textContent=`Year ${yr}: ${k}/4`;$("#ynote").textContent=`Special badges for Year ${yr}. Change the year above to see other years.`}
   $("#badges").innerHTML=BADGES.map(b=>{const ok=seen.includes(b[0])||b[5]();if(ok)n++;
     return `<button class="bd${ok?"":" lock"}${(newIds||[]).includes(b[0])?" new":""}" data-b="${b[0]}" style="--bc:${b[4]}"><span class="bi">${ok?b[1]:"🔒"}</span><b>${b[2]}</b><small>${b[3]}</small></button>`}).join("");
-  $("#bct").textContent=`${n}/${BADGES.length}`;
+  $("#bct").textContent=`${n}/${BADGES.length}`;$("#bbc").textContent=`${n}/${BADGES.length}`;
   document.querySelectorAll("#badges .bd,#ybadges .bd").forEach(e=>e.onclick=()=>{const b=ALLB().find(x=>x[0]===e.dataset.b);speak(e.classList.contains("lock")?"Keep going! "+b[2]+".":"Great! You earned "+b[2]+"!")})}
 function renderTiles(d){
   const total=flatVL(yr).length;
@@ -939,19 +940,19 @@ $("#bk2").onclick=()=>go("H");$("#bk3").onclick=()=>go("H");
 const FB_TO="norazhanahrabion@gmail.com";let fbR=0;
 function fbStars(){document.querySelectorAll("#fst button").forEach(b=>b.classList.toggle("on",+b.dataset.r<=fbR))}
 document.querySelectorAll("#fst button").forEach(b=>b.onclick=()=>{fbR=+b.dataset.r;fbStars()});
+$("#bgb").onclick=()=>{$("#bgm").hidden=false};$("#bgx").onclick=()=>{$("#bgm").hidden=true};$("#bgm").onclick=e=>{if(e.target.id==="bgm")$("#bgm").hidden=true};
 $("#fbb").onclick=()=>{$("#fbm").hidden=false};$("#fbx").onclick=()=>{$("#fbm").hidden=true};
 $("#fbm").onclick=e=>{if(e.target.id==="fbm")$("#fbm").hidden=true};
 function fbData(){const f=$("#fbf");return{peranan:(f.querySelector("input[name=role]:checked")||{}).value||"-",tahun:$("#fyr").value||"-",nilaian:fbR?fbR+"/5":"-",suka:$("#flike").value.trim(),cadangan:$("#fidea").value.trim(),emel_balas:$("#fmail").value.trim()||"-"}}
-function fbMailto(d){const body=`Peranan: ${d.peranan}\nTahun: ${d.tahun}\nNilaian: ${d.nilaian}\n\nApa yang disukai:\n${d.suka}\n\nCadangan penambahbaikan:\n${d.cadangan}\n\nEmel balas: ${d.emel_balas}`;return"mailto:"+FB_TO+"?subject="+encodeURIComponent("Maklum balas: English Is Fun!")+"&body="+encodeURIComponent(body)}
 $("#fbf").onsubmit=async ev=>{ev.preventDefault();const m=$("#fmsg"),d=fbData();
   if(!d.suka&&!d.cadangan&&!fbR){m.textContent="Sila tulis sesuatu atau beri bintang dahulu. 🙂";return}
   if($("#fhp").value)return;
-  $("#fmt").hidden=true;$("#fsend").disabled=true;m.textContent="Menghantar... ⏳";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+FB_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:"Maklum balas: English Is Fun!",_template:"table",_captcha:"false"},d))});
-    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false"||j.success===false)throw new Error("fail");
+  $("#fsend").disabled=true;m.textContent="Menghantar... ⏳";
+  try{const r=await fetch("https://formsubmit.co/ajax/"+FB_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:"Maklum balas: English Is Fun!",_template:"table"},d))});
+    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false"||j.success===false)throw new Error((j.message||("HTTP "+r.status)));
     m.textContent="Terima kasih! Maklum balas anda sudah dihantar. 🎉";try{confetti($("#fsend"));speak("Thank you for your feedback!")}catch(e){}
     $("#fbf").reset();fbR=0;fbStars();stat(o=>{o.fb=(o.fb||0)+1})}
-  catch(e){m.textContent="Maaf, tidak dapat dihantar secara terus. Tekan butang di bawah untuk hantar melalui aplikasi emel.";const a=$("#fmt");a.href=fbMailto(d);a.hidden=false}
+  catch(e){console.warn("feedback error",e);m.textContent="Maaf, maklum balas tidak dapat dihantar ("+String(e&&e.message||e).slice(0,140)+"). Sila cuba lagi sebentar nanti.";}
   $("#fsend").disabled=false};
 $("#setb").onclick=()=>{$("#setm").hidden=false};$("#setx").onclick=()=>{$("#setm").hidden=true};
 $("#setm").onclick=e=>{if(e.target.id==="setm")$("#setm").hidden=true};
