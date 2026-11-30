@@ -609,7 +609,7 @@ try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
 function speak(t){try{speechSynthesis.cancel();if(!VOICE)pickVoice();t=String(t).replace(/\.\.\./g,", ,");
  const isWord=!/\s/.test(t.trim()),long=t.length>120,ex=EXC;
  let parts;
- if(isWord){parts=ex===3?[["Look!","Wow!","Yay!","Hooray!"][Math.floor(Math.random()*4)],t.trim()+"!"]:[t.trim()+"!"]}
+ if(isWord){parts=[t.trim()+"!"]}
  else{parts=(t.match(/[^.!?,;]+[.!?,;]?/g)||[t]).map(x=>x.trim()).filter(Boolean);
 }
  const id=++SPID;MUS.d.sp=1;applyDuck();const fin=()=>{if(id===SPID){MUS.d.sp=0;applyDuck()}};
@@ -617,7 +617,7 @@ function speak(t){try{speechSynthesis.cancel();if(!VOICE)pickVoice();t=String(t)
  parts.forEach((seg,i)=>{const last=i===parts.length-1,q=/\?$/.test(seg);let txt=seg;
   if(ex>=2&&!long&&last&&/\.$/.test(txt))txt=txt.replace(/\.$/,"!");
   const u=new SpeechSynthesisUtterance(txt);if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang="en-GB";
-  const lead=isWord&&ex===3&&i===0;
+  const lead=false;
   u.pitch=Math.min(2,Math.max(.5,base+(lead?.15:0)+(i%2?-vr:vr)+(q?.25:0)+(last&&!q?-.05:0)));
   u.rate=(isWord?.62:long?.76:.7)*SPD*[.95,1,1.07][ex-1];u.volume=1;if(last){u.onend=u.onerror=fin}speechSynthesis.speak(u)});
  setTimeout(fin,Math.max(3500,t.length*160))}catch(e){}}
