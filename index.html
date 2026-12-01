@@ -279,6 +279,11 @@ g:{focus:"Comparatives & superlatives, future tense (will), conjunctions",items:
 };
 
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+/* ===== Analysis (per skill) ===== */
+const SKT={Listening:"L",Vocabulary:"V",Reading:"R",Grammar:"G"},SKI={Listening:"🎧",Vocabulary:"📚",Reading:"📖",Grammar:"🧩"};
+function skOf(q){if(q.say)return"Listening";if(q.ctx)return"Reading";if(/^(Which word is|What is "|Apakah perkataan|Which word does NOT)/.test(q.q||""))return"Vocabulary";return"Grammar"}
+function anGet(){try{return JSON.parse(localStorage.getItem("an"+yr)||"{}")||{}}catch(e){return{}}}
+function anRec(sk,ok){try{if(!SKT[sk])return;const o=anGet(),r=o[sk]||(o[sk]=[0,0]);r[0]++;if(ok)r[1]++;localStorage.setItem("an"+yr,JSON.stringify(o))}catch(e){}}
 function best(k,v){try{const o=+localStorage.getItem(k)||0;if(v!==undefined&&v>o){localStorage.setItem(k,v);return v}return o}catch(e){return v||0}}
 const LBL=["","🌱 Easy","🌿 Medium","🔥 Challenging"],LCOL=["","#7ef0c8","#ffe14d","#ff9ec4"];
 const LB=l=>`<span class="chip" style="background:${LCOL[l]};margin-right:6px">${LBL[l]}</span>`;
@@ -321,7 +326,7 @@ function runQuiz(p,d,lv,o){
     if($("#qfin"))$("#qfin").onclick=()=>{i=qs.length;show()};
     if(q.say){$("#qs").onclick=()=>speak(q.say);setTimeout(()=>speak(q.say),300)}
     p.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
-      const ok=+b.dataset.j===q.a;done++;p.querySelectorAll(".opts button").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok")});
+      const ok=+b.dataset.j===q.a;done++;anRec(skOf(q),ok);p.querySelectorAll(".opts button").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok")});
       if(ok){sc++;st++;pts+=(8+q.lv*2)+Math.min(st-1,5)*2;confetti(b);p.querySelector(".fb").textContent=st>2?`🔥 ${st} in a row!`:"⭐ Great job!"}
       else{b.classList.add("no");st=0;p.querySelector(".fb").textContent="Good try! Answer: "+q.o[q.a]}
       if(q.tip){const t=document.createElement("div");t.className="tp";t.style.marginTop="6px";t.textContent="💡 "+q.tip;p.querySelector(".fb").after(t)}
@@ -818,7 +823,7 @@ const SPK={
 5:[["Last holiday, I visited my grandparents in Penang.","Tell the class about a past event.","Cuti lepas, saya melawat datuk nenek saya di Pulau Pinang."],["To stay healthy, I eat vegetables and I exercise every day.","Give two tips to stay healthy.","Untuk kekal sihat, saya makan sayur dan bersenam setiap hari."],["My favourite festival is Hari Raya because we eat delicious food together.","Explain your favourite festival with a reason.","Pesta kegemaran saya ialah Hari Raya kerana kami makan makanan sedap bersama-sama."],["First I packed my bag, then I took a taxi to the airport.","Retell a journey in order.","Pertama saya mengemas beg, kemudian saya menaiki teksi ke lapangan terbang."]],
 6:[["In my opinion, pupils should recycle because it protects the environment.","Give an opinion and support it with a reason.","Pada pendapat saya, murid patut mengitar semula kerana ia melindungi alam sekitar."],["I will plant a tree to protect the environment.","Make a promise using will.","Saya akan menanam pokok untuk melindungi alam sekitar."],["Reading books is better than playing games because we learn new words.","Compare two things and give a reason.","Membaca buku lebih baik daripada bermain permainan kerana kita belajar perkataan baharu."],["Although it was raining, we cleaned the beach, so we felt proud.","Tell about a community activity.","Walaupun hujan, kami membersihkan pantai, jadi kami berasa bangga."]]};
 for(const y in SPK)D[y].speak=SPK[y];
-const TABS=[["V","📚 Vocabulary"],["L","🎧 Listening"],["S","🗣️ Speaking"],["R","📖 Reading"],["W","✍️ Writing"],["A","🎭 Language Arts"],["G","🧩 Grammar"],["E","✉️ Email & Notes"],["Q","🎯 Quiz"],["M","🎮 Games"]];
+const TABS=[["V","📚 Vocabulary"],["L","🎧 Listening"],["S","🗣️ Speaking"],["R","📖 Reading"],["W","✍️ Writing"],["A","🎭 Language Arts"],["G","🧩 Grammar"],["E","✉️ Email & Notes"],["N","📊 Analysis"],["Q","🎯 Quiz"],["M","🎮 Games"]];
 let yr=1,tab="H";
 try{yr=+localStorage.getItem("yr")||1}catch(e){}
 const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -874,7 +879,7 @@ function wire(root,items){
   root.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));
   root.querySelectorAll(".q").forEach(q=>{const it=items[+q.dataset.i];
     q.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
-      const ok=+b.dataset.j===it.a;q.querySelectorAll(".opts button").forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add("ok")});
+      const ok=+b.dataset.j===it.a;anRec(({L:"Listening",R:"Reading",G:"Grammar"})[tab],ok);q.querySelectorAll(".opts button").forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add("ok")});
       if(!ok)b.classList.add("no");else{sc++;confetti(b)}
       q.querySelector(".fb").textContent=ok?"⭐ Great job!":"Good try! Correct answer: "+it.o[it.a];
       if(it.say&&!ok)q.querySelector(".fb").textContent+=" · \""+it.say+"\"";
@@ -898,7 +903,7 @@ function celebrate(){if(CEL)return;CEL=true;MUS.d.cel=1;applyDuck();setTimeout((
  let tm;const end=()=>{o.remove();CEL=false;clearTimeout(tm)};tm=setTimeout(end,10000);$("#cx").onclick=end}
 function confetti(el){try{const r=el.getBoundingClientRect(),em=["🎉","⭐","✨","🌟","🎈"];for(let i=0;i<14;i++){const c=document.createElement("span");c.className="cf";c.textContent=em[i%5];c.style.left=Math.max(0,r.left+r.width/2+(Math.random()-.5)*220)+"px";c.style.top=(r.top-60)+"px";c.style.animationDelay=(Math.random()*.3)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}}catch(e){}}
 const GREET=["Hello, little star! Let's learn new words today!","Hi there! Ready to read, speak and play?","Welcome back, super learner! Let's have fun!","Hello, explorer! Let's discover English together!","Hi, champion! Let's practise and shine!","Hello, future star! Let's finish primary school with a big smile!"];
-const TC={E:"#ff9a6c",V:"#00e0a0",L:"#2bd4ff",S:"#ff5cc8",R:"#8de000",W:"#ff9a1f",A:"#b78bff",G:"#ffe14d",Q:"#ff6b8a",M:"#6f8cff"};
+const TC={N:"#7fd1ff",E:"#ff9a6c",V:"#00e0a0",L:"#2bd4ff",S:"#ff5cc8",R:"#8de000",W:"#ff9a1f",A:"#b78bff",G:"#ffe14d",Q:"#ff6b8a",M:"#6f8cff"};
 function heroHTML(d){const n=flatVL(yr).length;return `<div class="hero"><div class="mascot" id="mas" title="Tap me!"><span class="owl">🦉</span><span class="bub">${GREET[yr-1]} <small>🔊 tap</small></span></div><div class="stats"><div class="st" style="background:#2bd4ff"><b>📚 ${n}</b><span>words</span></div><div class="st" style="background:#ff7bd0"><b>🎮 5</b><span>games</span></div><div class="st" style="background:#ffe14d"><b>🎯 3</b><span>levels</span></div><div class="st" style="background:#5df0b0"><b>🧩 ${d.g.lessons.length}</b><span>grammar lessons</span></div></div></div>`}
 const EM={
 1:{h:"Cards & Notes",bm:"Di Tahun 1, murid belajar menulis kad dan nota pendek untuk orang tersayang. Mulakan dengan Dear, tulis ayat mudah, dan tamat dengan nama anda.",
@@ -1094,7 +1099,7 @@ function emailTab(p,d){
     $("#osr").onclick=()=>speak([a.greet,...a.body,...a.close].join(". "));$("#osb").textContent="🙈 Hide suggested answer"};
   showT();
 }
-const TILES=[["V","📚","Vocabulary","Kosa kata"],["L","🎧","Listening","Mendengar"],["S","🗣️","Speaking","Bertutur"],["R","📖","Reading","Membaca"],["W","✍️","Writing","Menulis"],["A","🎭","Language Arts","Seni bahasa"],["G","🧩","Grammar","Tatabahasa"],["E","✉️","Email & Notes","Emel dan nota"],["Q","🎯","Quiz","3 aras: mudah hingga mencabar"],["M","🎮","Games","5 permainan"]];
+const TILES=[["V","📚","Vocabulary","Kosa kata"],["L","🎧","Listening","Mendengar"],["S","🗣️","Speaking","Bertutur"],["R","📖","Reading","Membaca"],["W","✍️","Writing","Menulis"],["A","🎭","Language Arts","Seni bahasa"],["G","🧩","Grammar","Tatabahasa"],["E","✉️","Email & Notes","Emel dan nota"],["N","📊","Analysis","Analisis saya"],["Q","🎯","Quiz","3 aras: mudah hingga mencabar"],["M","🎮","Games","5 permainan"]];
 function lsCount(k){try{return JSON.parse(localStorage.getItem(k)||"[]").length}catch(e){return 0}}
 
 /* ===== Lencana / Badges ===== */
@@ -1186,6 +1191,26 @@ function render(){
   else if(tab==="G"){grammarTab(p,d)}
   else if(tab==="V"){vocabTab(p,d)}
   else if(tab==="E"){emailTab(p,d)}
+  else if(tab==="N"){analysisTab(p,d)}
+}
+function analysisTab(p,d){
+  const st=anGet(),sk=Object.keys(SKT).map(k=>{const r=st[k]||[0,0];return {k:k,n:r[0],c:r[1],p:r[0]?Math.round(100*r[1]/r[0]):-1}});
+  const tried=sk.filter(r=>r.n>0),tn=tried.reduce((a,r)=>a+r.n,0),tc=tried.reduce((a,r)=>a+r.c,0);
+  const strong=tried.filter(r=>r.n>=5&&r.p>=80).sort((a,b)=>b.p-a.p),weak=tried.filter(r=>r.n>=5&&r.p<60).sort((a,b)=>a.p-b.p);
+  const col=x=>x>=80?"#1a9d6c":x>=60?"#e0a100":"#d64545";
+  const total=flatVL(yr).length;
+  let h=`<h2>My Analysis 📊 · Year ${yr}</h2><p class="note">Lihat kemahiran yang kuat dan yang perlu diperkukuh. Data dikira daripada soalan yang dijawab pada peranti ini (Quiz, Listening, Reading dan Grammar).</p>`;
+  h+=`<div class="chips"><span class="chip g">📚 ${lsCount("vl"+yr)} / ${total} words learned</span><span class="chip o">✉️ ${lsCount("et"+yr)} / 20 emails and notes</span></div>`;
+  if(!tried.length)h+=`<div class="q"><b>No data yet for Year ${yr}.</b><p>Answer some Quiz, Listening, Reading or Grammar questions first. Analysis will appear here. <span class="note">(Belum ada data. Jawab soalan dahulu.)</span></p></div>`;
+  else{const pc=Math.round(100*tc/tn);
+    h+=`<div class="q"><div style="display:flex;gap:22px;flex-wrap:wrap"><div><div style="font-size:2rem;font-weight:800;color:${col(pc)}">${pc}%</div><div class="note">correct answers</div></div><div><div style="font-size:2rem;font-weight:800">${tn}</div><div class="note">questions answered</div></div></div></div>`;
+    h+=`<h3>💪 Strong skills</h3><div class="q">${strong.length?strong.map(r=>`<p style="margin:3px 0">${SKI[r.k]} <b>${r.k}</b> · ${r.p}%</p>`).join(""):`<span class="note">None yet. Answer at least 5 questions in a skill and reach 80%.</span>`}</div>`;
+    h+=`<h3>🌱 Need more practice</h3><div class="q">${weak.length?weak.map(r=>`<p style="margin:3px 0">${SKI[r.k]} <b>${r.k}</b> · ${r.p}%</p>`).join("")+`<button class="btn" id="angw" style="margin-top:8px">🎯 Practise ${weak[0].k}</button>`:`<span class="note">No weak skill right now. Keep practising!</span>`}</div>`;
+    h+=`<h3>All skills</h3><div class="q">${sk.map(r=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${SKI[r.k]} <b>${r.k}</b></span><span class="note">${r.n?`${r.c}/${r.n} (${r.p}%)`:"not tried"}</span></div><div style="height:12px;border:2px solid #1a1033;border-radius:8px;overflow:hidden;background:#fff"><div style="height:100%;width:${r.n?r.p:0}%;background:${r.n?col(r.p):"transparent"}"></div></div></div>`).join("")}</div>`}
+  h+=`<p class="note">Hanya bilangan betul dan salah disimpan, dalam peranti ini sahaja. Tiada maklumat dihantar kepada sesiapa.</p><button class="btn sec" id="anrs">Reset analysis</button>`;
+  p.innerHTML=h;
+  const g=$("#angw");if(g)g.onclick=()=>{tab=SKT[weak[0].k];render();window.scrollTo(0,0)};
+  $("#anrs").onclick=()=>{if(confirm("Reset analysis for Year "+yr+"?")){try{localStorage.removeItem("an"+yr)}catch(e){}analysisTab(p,d)}};
 }
 const YE=["🌱","🌿","🌻","🌳","🚀","🏆"];
 $("#years").innerHTML=[1,2,3,4,5,6].map(n=>`<button data-y="${n}"><span class="ye">${YE[n-1]}</span><b>Year ${n}</b><small>${CEFR[n].split(" ")[0]}</small></button>`).join("");
