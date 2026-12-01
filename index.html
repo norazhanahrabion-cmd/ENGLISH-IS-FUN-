@@ -188,13 +188,9 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 .bar b{flex:1;font:800 1.1rem 'Baloo 2',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #setm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}
 #setm[hidden]{display:none}
-#inm,#bgm,#fbm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}#inm[hidden],#bgm[hidden],#fbm[hidden]{display:none}
-#inm .sb2,#bgm .sb2,#fbm .sb2{position:relative;background:#fff;border:4px solid #1a1033;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #1a1033}
-#inm .px2,#bgm .px2,#fbm .px2{position:absolute;right:10px;top:10px;border:3px solid #1a1033;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
-#fbm .fbl{display:block;font-weight:800;margin:10px 0 4px;font-size:.92rem}#fbm .fr{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700}
-#fbm textarea,#fbm input[type=email],#fbm select{width:100%;font:inherit;padding:8px 10px;border:3px solid #1a1033;border-radius:14px;background:#fffdf2;box-sizing:border-box}
-#fbm .stars{display:flex;gap:4px}#fbm .stars button{font-size:1.9rem;border:0;background:none;cursor:pointer;filter:grayscale(1) opacity(.35);transition:transform .1s;padding:2px}#fbm .stars button.on{filter:none}#fbm .stars button:active{transform:scale(1.25)}
-#fbm a.btn{text-decoration:none;display:inline-block}
+#inm,#bgm{position:fixed;inset:0;z-index:190;background:rgba(26,16,51,.45);display:flex;align-items:center;justify-content:center;padding:12px}#inm[hidden],#bgm[hidden]{display:none}
+#inm .sb2,#bgm .sb2{position:relative;background:#fff;border:4px solid #1a1033;border-radius:22px;padding:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #1a1033}
+#inm .px2,#bgm .px2{position:absolute;right:10px;top:10px;border:3px solid #1a1033;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
 #setm .sb2{position:relative;background:#fff;border:4px solid #1a1033;border-radius:22px;padding:18px;max-width:560px;max-height:90vh;overflow:auto;box-shadow:8px 8px 0 #1a1033}
 #setm .px2{position:absolute;right:10px;top:10px;border:3px solid #1a1033;background:#ff3d71;color:#fff;border-radius:50%;width:34px;height:34px;font-weight:800;cursor:pointer}
 #home[hidden],#sect[hidden]{display:none}
@@ -212,7 +208,7 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <div class="card"><h3 style="margin-bottom:8px">Pilih Tahun</h3><div class="years" id="years"></div><div id="sum"></div></div>
 <h3 class="hh">Pilih bahagian</h3>
 <div class="tiles" id="tiles"></div>
-<div class="opts" style="justify-content:center;margin-top:16px"><button class="btn" id="inb" hidden>📲 Pasang aplikasi</button> <button class="btn" id="bgb">🏅 My Badges <span id="bbc"></span></button> <button class="btn" id="fbb">💬 Maklum balas</button> <button class="btn sec" id="setb">⚙️ Voice and sound settings</button></div>
+<div class="opts" style="justify-content:center;margin-top:16px"><button class="btn" id="inb" hidden>📲 Pasang aplikasi</button> <button class="btn" id="bgb">🏅 My Badges <span id="bbc"></span></button> <a class="btn" id="fbb" href="https://sekolah-kebangsaan-langkawi.github.io/laman-pembelajaran-kendiri-sk-langkawi/#maklum-balas" style="text-decoration:none;display:inline-block">💬 Maklum balas</a> <button class="btn sec" id="setb">⚙️ Voice and sound settings</button></div>
 </div>
 <div id="sect" hidden>
 <div class="card bar"><button class="btn sec" id="bk2">← Home</button><b id="btl"></b><select id="ysel" class="sel" aria-label="Year"></select></div>
@@ -226,18 +222,6 @@ footer{color:#1a1033;background:#fff;border:3px solid #1a1033;box-shadow:5px 5px
 <p class="note" style="margin-top:0">Collect all the badges! Tap a badge to see how to earn it.</p><div class="badges" id="badges"></div>
 <h3 class="hh" style="margin-top:18px">🎖️ Special Badges <span id="ybt"></span></h3>
 <p class="note" style="margin-top:0" id="ynote"></p><div class="badges" id="ybadges"></div></div></div>
-<div id="fbm" hidden><div class="sb2"><button class="px2" id="fbx" aria-label="Tutup">✕</button>
-<h3 style="margin:0 0 4px">💬 Maklum balas</h3><p class="note" style="margin:0 0 10px">Terima kasih kerana membantu kami menambah baik laman ini! Jangan tulis nama penuh atau maklumat peribadi murid.</p>
-<form id="fbf" autocomplete="off">
-<label class="fbl">Anda ialah</label><div class="fr" id="fwho"><label><input type="radio" name="role" value="Murid" checked> 🧒 Murid</label><label><input type="radio" name="role" value="Ibu bapa/Penjaga"> 👪 Ibu bapa</label><label><input type="radio" name="role" value="Guru"> 👩‍🏫 Guru</label></div>
-<label class="fbl">Tahun (pilihan)</label><select name="year" id="fyr"><option value="">-</option><option>Tahun 1</option><option>Tahun 2</option><option>Tahun 3</option><option>Tahun 4</option><option>Tahun 5</option><option>Tahun 6</option></select>
-<label class="fbl">Nilaian anda</label><div class="stars" id="fst" role="radiogroup" aria-label="Nilaian"><button type="button" data-r="1">⭐</button><button type="button" data-r="2">⭐</button><button type="button" data-r="3">⭐</button><button type="button" data-r="4">⭐</button><button type="button" data-r="5">⭐</button></div>
-<label class="fbl" for="flike">Apa yang anda suka?</label><textarea id="flike" name="suka" rows="2" maxlength="600"></textarea>
-<label class="fbl" for="fidea">Apa yang boleh ditambah baik?</label><textarea id="fidea" name="cadangan" rows="3" maxlength="800"></textarea>
-<label class="fbl" for="fmail">Emel anda (pilihan, jika mahu dihubungi)</label><input type="email" id="fmail" name="emel_balas" maxlength="120">
-<input type="text" name="_honey" id="fhp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<div class="fb" id="fmsg" role="status" style="min-height:1.4em;margin-top:8px"></div>
-<div class="opts" style="margin-top:6px"><button class="btn" type="submit" id="fsend">📨 Hantar</button></div></form></div></div>
 <footer>Laman ini disusun berdasarkan struktur DSKP KSSR Bahasa Inggeris (Semakan 2017): Mendengar, Bertutur, Membaca, Menulis, Seni Bahasa dan Tatabahasa (Tahun 3–6). Aktiviti dan senarai kosa kata (disusun mengikut tema) ialah bahan latihan asal dan bukan salinan senarai perkataan rasmi KPM. Guru dirujuk kepada DSKP rasmi untuk standard penuh.</footer>
 
 <div id="mus" title="Background music"><button id="mb" aria-label="Music on/off">🎵</button><input type="range" id="mv2" min="0" max="1" step="0.05" value="0.4" aria-label="Music volume"></div>
@@ -1196,10 +1180,6 @@ $("#spd").onclick=e=>{SPD=SPD===1?.8:1;e.target.textContent=SPD===1?"🐢 Voice:
 $("#ysel").innerHTML=[1,2,3,4,5,6].map(n=>`<option value="${n}">Year ${n}</option>`).join("");
 $("#ysel").onchange=e=>{yr=+e.target.value;try{localStorage.setItem("yr",yr)}catch(x){}render()};
 $("#bk2").onclick=()=>go("H");$("#bk3").onclick=()=>go("H");
-/* ===== Maklum balas (feedback) ===== */
-const FB_TO="norazhanahrabion@gmail.com";let fbR=0;
-function fbStars(){document.querySelectorAll("#fst button").forEach(b=>b.classList.toggle("on",+b.dataset.r<=fbR))}
-document.querySelectorAll("#fst button").forEach(b=>b.onclick=()=>{fbR=+b.dataset.r;fbStars()});
 /* ===== PWA: pasang aplikasi ===== */
 let DIP=null;const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -1212,19 +1192,6 @@ $("#inb").onclick=async()=>{if(DIP){DIP.prompt();try{await DIP.userChoice}catch(
 $("#inx").onclick=()=>{$("#inm").hidden=true};$("#inm").onclick=e=>{if(e.target.id==="inm")$("#inm").hidden=true};
 if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>{try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}});
 $("#bgb").onclick=()=>{$("#bgm").hidden=false};$("#bgx").onclick=()=>{$("#bgm").hidden=true};$("#bgm").onclick=e=>{if(e.target.id==="bgm")$("#bgm").hidden=true};
-$("#fbb").onclick=()=>{$("#fbm").hidden=false};$("#fbx").onclick=()=>{$("#fbm").hidden=true};
-$("#fbm").onclick=e=>{if(e.target.id==="fbm")$("#fbm").hidden=true};
-function fbData(){const f=$("#fbf");return{peranan:(f.querySelector("input[name=role]:checked")||{}).value||"-",tahun:$("#fyr").value||"-",nilaian:fbR?fbR+"/5":"-",suka:$("#flike").value.trim(),cadangan:$("#fidea").value.trim(),emel_balas:$("#fmail").value.trim()||"-"}}
-$("#fbf").onsubmit=async ev=>{ev.preventDefault();const m=$("#fmsg"),d=fbData();
-  if(!d.suka&&!d.cadangan&&!fbR){m.textContent="Sila tulis sesuatu atau beri bintang dahulu. 🙂";return}
-  if($("#fhp").value)return;
-  $("#fsend").disabled=true;m.textContent="Menghantar... ⏳";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+FB_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.assign({_subject:"Maklum balas: English for Primary School",_template:"table"},d))});
-    const j=await r.json().catch(()=>({}));if(!r.ok||j.success==="false"||j.success===false)throw new Error((j.message||("HTTP "+r.status)));
-    m.textContent="Terima kasih! Maklum balas anda sudah dihantar. 🎉";try{confetti($("#fsend"));speak("Thank you for your feedback!")}catch(e){}
-    $("#fbf").reset();fbR=0;fbStars();stat(o=>{o.fb=(o.fb||0)+1})}
-  catch(e){console.warn("feedback error",e);m.textContent="Maaf, maklum balas tidak dapat dihantar ("+String(e&&e.message||e).slice(0,140)+"). Sila cuba lagi sebentar nanti.";}
-  $("#fsend").disabled=false};
 $("#setb").onclick=()=>{$("#setm").hidden=false};$("#setx").onclick=()=>{$("#setm").hidden=true};
 $("#setm").onclick=e=>{if(e.target.id==="setm")$("#setm").hidden=true};
 {const m=location.hash.match(/^#t-([A-Z])$/);if(m)tab=m[1]}
