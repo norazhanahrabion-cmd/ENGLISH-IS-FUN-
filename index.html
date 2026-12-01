@@ -1242,10 +1242,10 @@ stat(o=>{const d=new Date().toISOString().slice(0,10);o.days=o.days||[];if(!o.da
 <script>(function(){try{
 if(document.getElementById('skl-menu-host'))return;
 var P='https://sekolah-kebangsaan-langkawi.github.io/LAMAN-PEMBELAJARAN-KENDIRI-SK-LANGKAWI/';
-var S=[['bm','📖','Bahasa Melayu','https://panitia-bahasa-melayu-sk-langkawi.github.io/Laman-Pembelajaran-kendiri-Bahasa-Melayu-SK-Langkawi/'],['en','🔤','English','https://norazhanahrabion-cmd.github.io/ENGLISH-IS-FUN-/'],['sn','🔬','Sains','https://sekolah-kebangsaan-langkawi.github.io/Laman-Pembelajaran-Kendiri-Sains-SK-Langkawi/'],['sj','🏛️','Sejarah','https://norazhanahrabion-cmd.github.io/Laman-Pembelajaran-Kendiri-Sejarah-SK/'],['pi','🕌','Pendidikan Islam','https://panitia-pendidikan-islam-sk-langkawi.github.io/Laman-Pembelajaran-Kendiri-Pendidikan-Islam-SK-Langkawi/']];
+var S=[['bm','📖','Bahasa Melayu','https://panitia-bahasa-melayu-sk-langkawi.github.io/Laman-Pembelajaran-kendiri-Bahasa-Melayu-SK-Langkawi/'],['en','🔤','English','https://norazhanahrabion-cmd.github.io/ENGLISH-IS-FUN-/'],['sn','🔬','Sains','https://sekolah-kebangsaan-langkawi.github.io/Laman-Pembelajaran-Kendiri-Sains-SK-Langkawi/'],['mat','🧮','Matematik','https://sekolah-kebangsaan-langkawi.github.io/Laman-Pembelajaran-Kendiri-Matematik-SKL/'],['sj','🏛️','Sejarah','https://norazhanahrabion-cmd.github.io/Laman-Pembelajaran-Kendiri-Sejarah-SK/'],['pi','🕌','Pendidikan Islam','https://panitia-pendidikan-islam-sk-langkawi.github.io/Laman-Pembelajaran-Kendiri-Pendidikan-Islam-SK-Langkawi/']];
 var CUR='en';
 var host=document.createElement('div');host.id='skl-menu-host';
-host.style.cssText='display:block;position:relative;z-index:30';
+host.style.cssText='display:block;position:relative;z-index:2147483000';
 var r=host.attachShadow({mode:'open'});
 var items='<a class="home" href="'+P+'"><span>🏠</span> Laman Utama SK Langkawi</a>';
 S.forEach(function(s){items+='<a href="'+s[3]+'"'+(s[0]===CUR?' class="cur" aria-current="page"':'')+'><span>'+s[1]+'</span> '+s[2]+(s[0]===CUR?' <em>(sedang dibuka)</em>':'')+'</a>';});
