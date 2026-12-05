@@ -282,6 +282,9 @@ const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const SKT={Listening:"L",Vocabulary:"V",Reading:"R",Grammar:"G"},SKI={Listening:"🎧",Vocabulary:"📚",Reading:"📖",Grammar:"🧩"};
 function skOf(q){if(q.say)return"Listening";if(q.ctx)return"Reading";if(/^(Which word is|What is "|Apakah perkataan|Which word does NOT)/.test(q.q||""))return"Vocabulary";return"Grammar"}
 function anGet(){try{return JSON.parse(localStorage.getItem("an"+yr)||"{}")||{}}catch(e){return{}}}
+function vhGet(){try{return JSON.parse(localStorage.getItem("vh"+yr)||"[]")||[]}catch(e){return[]}}
+function vhCount(){return vhGet().length}
+function vhRec(w){try{const a=vhGet();if(a.indexOf(w)<0){a.push(w);localStorage.setItem("vh"+yr,JSON.stringify(a))}}catch(e){}}
 function anRec(sk,ok){try{if(!SKT[sk])return;const o=anGet(),r=o[sk]||(o[sk]=[0,0]);r[0]++;if(ok)r[1]++;localStorage.setItem("an"+yr,JSON.stringify(o))}catch(e){}}
 function best(k,v){try{const o=+localStorage.getItem(k)||0;if(v!==undefined&&v>o){localStorage.setItem(k,v);return v}return o}catch(e){return v||0}}
 const LBL=["","🌱 Easy","🌿 Medium","🔥 Challenging"],LCOL=["","#7ef0c8","#ffe14d","#ff9ec4"];
@@ -382,13 +385,14 @@ function vocabTab(p,d){
   const cats=VL[yr];let total=0;Object.values(cats).forEach(a=>total+=a.length);let pics=0;Object.values(cats).forEach(a=>a.forEach(w=>{if(hasPic(w[0]))pics++}));
   const key="vl"+yr;let known;try{known=new Set(JSON.parse(localStorage.getItem(key)||"[]"))}catch(e){known=new Set()}
   const save=()=>{try{localStorage.setItem(key,JSON.stringify([...known]))}catch(e){}};
-  p.innerHTML=`<h2>📚 Vocabulary Year ${yr}</h2><p class="note">Words by theme. Tap 🔊 to hear the word and tap ✅ when you know it. Use the search box to find a word. Words with a picture show it when you tap them.</p><div class="chips"><span class="chip g">Learned: <b id="kn">0</b> / ${total}</span><span class="chip">${Object.keys(cats).length} themes</span><span class="chip o">🖼️ ${pics} with pictures</span></div><input id="vs" placeholder="🔍 Search (English / Malay)">`+
+  p.innerHTML=`<h2>📚 Vocabulary Year ${yr}</h2><p class="note">Words by theme. Tap 🔊 to hear the word and tap ✅ when you know it. Use the search box to find a word. Words with a picture show it when you tap them.</p><div class="chips"><span class="chip g">Learned: <b id="kn">0</b> / ${total}</span><span class="chip">🔊 Heard: <b id="vh">${vhCount()}</b> / ${total}</span><span class="chip">${Object.keys(cats).length} themes</span><span class="chip o">🖼️ ${pics} with pictures</span></div><input id="vs" placeholder="🔍 Search (English / Malay)">`+
   Object.entries(cats).map(([c,ws])=>`<div class="vc"><h3 class="vh">${esc(c)}</h3><div class="vgrid">${ws.map(w=>`<div class="vw" data-w="${esc(w[0])}"><button class="sp">🔊</button>${picHTML(w[0])}<span class="vt"><b>${esc(w[0])}</b><small>${esc(w[1])}</small></span><button class="kn">✅</button></div>`).join("")}</div></div>`).join("");
+  const hd=()=>{const e=$("#vh");if(e)e.textContent=vhCount()};
   const upd=()=>{$("#kn").textContent=known.size};
   p.querySelectorAll(".vw").forEach(e=>{const w=e.dataset.w;if(known.has(w))e.classList.add("known");
-    const act=()=>{speak(w);showPic(w,e.querySelector("small").textContent)};e.querySelector(".sp").onclick=act;e.querySelector(".vt").onclick=act;
+    const act=()=>{speak(w);showPic(w,e.querySelector("small").textContent);vhRec(w);hd()};e.querySelector(".sp").onclick=act;e.querySelector(".vt").onclick=act;
     e.querySelector(".kn").onclick=()=>{if(known.has(w)){known.delete(w);e.classList.remove("known")}else{known.add(w);e.classList.add("known")}save();checkBadges();upd()}});
-  upd();
+  upd();hd();
   $("#vs").oninput=e=>{const q=e.target.value.trim().toLowerCase();p.querySelectorAll(".vc").forEach(c=>{let n=0;c.querySelectorAll(".vw").forEach(w=>{const show=!q||w.textContent.toLowerCase().includes(q);w.style.display=show?"":"none";if(show)n++});c.style.display=n?"":"none"})};
 }
 /* ===== Year 6 Grammar Challenge: 200 questions (original, based on the Year 6 grammar list in DSKP KSSR Semakan 2017) ===== */
@@ -1198,8 +1202,8 @@ function analysisTab(p,d){
   const strong=tried.filter(r=>r.n>=5&&r.p>=80).sort((a,b)=>b.p-a.p),weak=tried.filter(r=>r.n>=5&&r.p<60).sort((a,b)=>a.p-b.p);
   const col=x=>x>=80?"#1a9d6c":x>=60?"#e0a100":"#d64545";
   const total=flatVL(yr).length;
-  let h=`<h2>My Analysis 📊 · Year ${yr}</h2><p class="note">Lihat kemahiran yang kuat dan yang perlu diperkukuh. Data dikira daripada soalan yang dijawab pada peranti ini (Quiz, Listening, Reading dan Grammar).</p>`;
-  h+=`<div class="chips"><span class="chip g">📚 ${lsCount("vl"+yr)} / ${total} words learned</span><span class="chip o">✉️ ${lsCount("et"+yr)} / 20 emails and notes</span></div>`;
+  let h=`<h2>My Analysis 📊 · Year ${yr}</h2><p class="note">Lihat kemahiran yang kuat dan yang perlu diperkukuh. Kemahiran dikira daripada soalan yang dijawab (Quiz, Listening, Reading dan Grammar). Perkataan Vocabulary yang disebut (🔊) dan ditanda ✅ dikira berasingan di atas.</p>`;
+  h+=`<div class="chips"><span class="chip g">📚 ${lsCount("vl"+yr)} / ${total} words learned</span><span class="chip">🔊 ${vhCount()} / ${total} words heard</span><span class="chip o">✉️ ${lsCount("et"+yr)} / 20 emails and notes</span></div>`;
   if(!tried.length)h+=`<div class="q"><b>No data yet for Year ${yr}.</b><p>Answer some Quiz, Listening, Reading or Grammar questions first. Analysis will appear here. <span class="note">(Belum ada data. Jawab soalan dahulu.)</span></p></div>`;
   else{const pc=Math.round(100*tc/tn);
     h+=`<div class="q"><div style="display:flex;gap:22px;flex-wrap:wrap"><div><div style="font-size:2rem;font-weight:800;color:${col(pc)}">${pc}%</div><div class="note">correct answers</div></div><div><div style="font-size:2rem;font-weight:800">${tn}</div><div class="note">questions answered</div></div></div></div>`;
@@ -1209,7 +1213,7 @@ function analysisTab(p,d){
   h+=`<p class="note">Hanya bilangan betul dan salah disimpan, dalam peranti ini sahaja. Tiada maklumat dihantar kepada sesiapa.</p><button class="btn sec" id="anrs">Reset analysis</button>`;
   p.innerHTML=h;
   const g=$("#angw");if(g)g.onclick=()=>{tab=SKT[weak[0].k];render();window.scrollTo(0,0)};
-  $("#anrs").onclick=()=>{if(confirm("Reset analysis for Year "+yr+"?")){try{localStorage.removeItem("an"+yr)}catch(e){}analysisTab(p,d)}};
+  $("#anrs").onclick=()=>{if(confirm("Reset analysis for Year "+yr+"?")){try{localStorage.removeItem("an"+yr);localStorage.removeItem("vh"+yr)}catch(e){}analysisTab(p,d)}};
 }
 const YE=["🌱","🌿","🌻","🌳","🚀","🏆"];
 $("#years").innerHTML=[1,2,3,4,5,6].map(n=>`<button data-y="${n}"><span class="ye">${YE[n-1]}</span><b>Year ${n}</b><small>${CEFR[n].split(" ")[0]}</small></button>`).join("");
